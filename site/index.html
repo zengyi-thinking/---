@@ -1,0 +1,3296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1440, initial-scale=1">
+  <title>万镜一刻 — WonderClip · A presentation by 阿里云 × 通义千问 × 字由</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300;1,400;1,500;1,600&family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ================================================================
+       v8 — 万镜一刻 (WonderClip) · 5-屏 Apple 发布会型产品页
+       单 HTML · 5 scenes × 1440×900 · 滚动驱动 · WebGL 暖金流体
+       阿里云 × 通义系列 × 字由 联合命题
+       ================================================================ */
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #FAF3E7; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; text-wrap: pretty; }
+    body { font-family: "Bricolage Grotesque", "PingFang SC", "微软 YaHei", sans-serif; color: #1a1408; }
+
+    /* ---------- Design Tokens (LIGHT THEME) ---------- */
+    :root {
+      --amber-50:  #FAF3E7;   /* page bg · warm cream */
+      --amber-100: #EBD2A4;
+      --amber-300: #D4A574;
+      --amber-500: #B8854E;
+      --amber-700: #6B4520;
+
+      --bg-0: #FAF3E7;        /* page bg */
+      --bg-1: #FFFFFF;        /* card bg (pure white) */
+      --bg-2: #F5EBD7;        /* secondary surface */
+      --bg-3: #EBDDC2;        /* tertiary */
+
+      --ok: #2f8a63;           /* deeper jade for light bg contrast */
+
+      --text: #1a1408;          /* near-black brown */
+      --text-soft: rgba(26, 20, 8, 0.78);
+      --text-muted: rgba(26, 20, 8, 0.55);
+      --text-dim: rgba(26, 20, 8, 0.30);
+
+      --font-display: "Cormorant Garamond", "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+      --font-serif-sc: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+      --font-sans: "Bricolage Grotesque", "Noto Sans SC", "PingFang SC", "微软 YaHei", sans-serif;
+      --font-sans-sc: "Noto Sans SC", "PingFang SC", "微软 YaHei", sans-serif;
+      --font-mono: "JetBrains Mono", "IBM Plex Mono", monospace;
+
+      --line: rgba(26, 20, 8, 0.10);
+      --glass-line: var(--line);
+      --glow-amber: rgba(212, 165, 116, 0.32);
+      --shadow-soft: 0 1px 2px rgba(26, 20, 8, 0.04), 0 4px 16px rgba(26, 20, 8, 0.06);
+      --shadow-card: 0 2px 4px rgba(26, 20, 8, 0.04), 0 8px 32px rgba(26, 20, 8, 0.08);
+
+      --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-smooth:    cubic-bezier(0.4, 0, 0.2, 1);
+      --ease-cinema:    cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    /* ---------- Showcase container ---------- */
+    .showcase {
+      width: 100%;
+      height: 100vh;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      background: transparent;  /* let global WebGL atmosphere show through */
+      position: relative;
+      z-index: 4;
+    }
+    .showcase::-webkit-scrollbar { display: none; }
+    .showcase { scrollbar-width: none; }
+
+    /* ---------- Scene (1440x900) ---------- */
+    .scene {
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      position: relative;
+      width: 1440px;
+      height: 900px;
+      overflow: hidden;
+      background: var(--bg-0);
+    }
+    .scene::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.30 0 0 0 0 0.16 0 0 0 0.025 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+      opacity: 0.5;
+      pointer-events: none;
+      z-index: 1;
+      mix-blend-mode: multiply;
+    }
+    .scene > * { position: relative; z-index: 2; }
+
+    .scene-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    /* ---------- Top bar (every scene) ---------- */
+    .top-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      z-index: 10;
+    }
+    .top-bar .brand {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .top-bar .brand-mark {
+      width: 28px; height: 28px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--amber-100), var(--amber-300));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-style: italic;
+      font-size: 16px;
+      color: #1a1408;
+    }
+    .top-bar .brand-name {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text);
+    }
+    .top-bar .brand-name em {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-style: italic;
+      letter-spacing: 0;
+      color: var(--amber-300);
+    }
+    .top-bar .nav {
+      display: flex; gap: 32px;
+    }
+    .top-bar .nav a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--text-soft);
+      text-decoration: none;
+    }
+    .top-bar .nav a:hover { color: var(--amber-500); }
+    .top-bar .nav-cta {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--amber-700);
+      padding: 8px 16px;
+      border: 1px solid var(--amber-500);
+      border-radius: 999px;
+      text-decoration: none;
+      transition: all 200ms var(--ease-smooth);
+    }
+    .top-bar .nav-cta:hover {
+      background: var(--amber-500);
+      color: #FAF3E7;
+    }
+
+    /* ---------- Typography utilities ---------- */
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--amber-500);
+    }
+    .eyebrow.muted { color: var(--text-muted); }
+    .eyebrow.jade { color: var(--ok); }
+
+    .serif {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-style: italic;
+      letter-spacing: -0.03em;
+      line-height: 1.0;
+    }
+    .display-hero {
+      font-family: var(--font-serif-sc);
+      font-weight: 900;
+      font-size: clamp(72px, 11vw, 168px);
+      line-height: 1.02;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      background: linear-gradient(178deg, var(--text) 30%, var(--amber-700) 55%, var(--amber-500) 80%, var(--amber-300));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 90px rgba(212, 165, 116, 0.18);
+    }
+    .hero-en {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(34px, 5.4vw, 84px);
+      color: var(--amber-700);
+      margin-top: -0.34em;
+      mix-blend-mode: multiply;
+      text-shadow: 0 0 40px rgba(184, 133, 78, 0.25);
+    }
+    .display-h1 {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-style: italic;
+      font-size: 96px;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+    .display-h2 {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-style: italic;
+      font-size: 64px;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .body-text {
+      font-family: var(--font-sans);
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--text-soft);
+    }
+    .small { font-family: var(--font-sans); font-size: 12px; color: var(--text-muted); letter-spacing: 0.04em; }
+    .mono { font-family: var(--font-mono); font-feature-settings: "tnum" 1; }
+    .italic { font-style: italic; }
+
+    /* ---------- Animations ---------- */
+    @keyframes editorial-rise {
+      0%   { opacity: 0; transform: translateY(24px); filter: blur(8px); }
+      100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+    @keyframes editorial-fade {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    @keyframes pulse-glow {
+      0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 8px 32px var(--glow-amber); }
+      50%      { transform: scale(1.04); opacity: 0.92; box-shadow: 0 12px 48px rgba(212, 165, 116, 0.56); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
+    @keyframes typing {
+      0%   { width: 0; }
+      100% { width: 100%; }
+    }
+    @keyframes cursor-blink {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0; }
+    }
+
+    .anim-rise-1 { animation: editorial-rise 1100ms var(--ease-editorial) both; animation-delay: 0ms; }
+    .anim-rise-2 { animation: editorial-rise 1100ms var(--ease-editorial) both; animation-delay: 180ms; }
+    .anim-rise-3 { animation: editorial-rise 1100ms var(--ease-editorial) both; animation-delay: 360ms; }
+    .anim-rise-4 { animation: editorial-rise 1100ms var(--ease-editorial) both; animation-delay: 540ms; }
+    .anim-rise-5 { animation: editorial-rise 1100ms var(--ease-editorial) both; animation-delay: 720ms; }
+    .anim-rise-6 { animation: editorial-rise 1100ms var(--ease-editorial) both; animation-delay: 900ms; }
+    .anim-fade-1 { animation: editorial-fade 800ms var(--ease-smooth) both; animation-delay: 0ms; }
+    .anim-fade-2 { animation: editorial-fade 800ms var(--ease-smooth) both; animation-delay: 400ms; }
+    .anim-fade-3 { animation: editorial-fade 800ms var(--ease-smooth) both; animation-delay: 800ms; }
+    .anim-fade-4 { animation: editorial-fade 800ms var(--ease-smooth) both; animation-delay: 1200ms; }
+    .anim-float { animation: float 6s var(--ease-smooth) infinite; }
+
+    /* ---------- AIGC credit strip (mandatory trace for double-AIGC bonus) ---------- */
+    .aigc-strip {
+      position: absolute;
+      top: 64px;
+      right: 48px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 6px 6px 14px;
+      border: 1px solid rgba(184, 133, 78, 0.35);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-soft);
+      z-index: 12;
+      max-width: 60%;
+    }
+    .aigc-strip .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 6px var(--ok);
+      animation: pulse-glow-dim 2.4s var(--ease-smooth) infinite;
+      flex: none;
+    }
+    .aigc-strip .label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--amber-700);
+      font-weight: 700;
+    }
+    .aigc-strip .chain {
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      letter-spacing: 0.04em;
+      color: var(--text-soft);
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .aigc-strip .chain span { white-space: nowrap; opacity: 0.78; }
+    .aigc-strip .chain em { color: var(--amber-700); font-style: normal; font-weight: 700; }
+    .aigc-strip .sep { color: var(--amber-500); opacity: 0.5; user-select: none; }
+    .aigc-strip .decl {
+      color: var(--amber-700);
+      border: 1px solid rgba(184, 133, 78, 0.35);
+      border-radius: 99px;
+      padding: 3px 10px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      background: rgba(255, 255, 255, 0.5);
+      font-weight: 700;
+    }
+
+    @keyframes pulse-glow-dim {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+
+    /* ---------- CSS Scroll-Driven Animations (SDA) ---------- */
+    /* SDA drives per-scene progress reveal — runs on every modern Chromium */
+    @supports (animation-timeline: scroll()) {
+      .showcase { scroll-timeline: --page-scroll block; }
+
+      /* SDA: Hero typography reveal */
+      @keyframes sda-rise {
+        from { opacity: 0; transform: translateY(40px); filter: blur(10px); }
+        to   { opacity: 1; transform: translateY(0);    filter: blur(0); }
+      }
+      .sda-rise {
+        animation: sda-rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 35%;
+      }
+      .sda-rise-slow {
+        animation: sda-rise linear both;
+        animation-timeline: view();
+        animation-range: entry 5% cover 50%;
+      }
+      .sda-fade {
+        animation: editorial-fade linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 40%;
+      }
+
+      /* SDA: 4-mind cards stagger on scroll */
+      .agent-card.sda-card { animation: sda-rise linear both; animation-timeline: view(); }
+      .agent-card.sda-card:nth-child(1) { animation-range: entry 0%  cover 30%; }
+      .agent-card.sda-card:nth-child(2) { animation-range: entry 10% cover 35%; }
+      .agent-card.sda-card:nth-child(3) { animation-range: entry 20% cover 40%; }
+      .agent-card.sda-card:nth-child(4) { animation-range: entry 30% cover 45%; }
+
+      .stat-card.sda-stat { animation: sda-rise linear both; animation-timeline: view(); }
+      .stat-card.sda-stat:nth-child(1) { animation-range: entry 0%  cover 30%; }
+      .stat-card.sda-stat:nth-child(2) { animation-range: entry 10% cover 35%; }
+      .stat-card.sda-stat:nth-child(3) { animation-range: entry 20% cover 40%; }
+
+      /* When SDA is active, the keyframe class system becomes a no-op fallback */
+      .sda-active .anim-rise-1,
+      .sda-active .anim-rise-2,
+      .sda-active .anim-rise-3,
+      .sda-active .anim-rise-4,
+      .sda-active .anim-rise-5,
+      .sda-active .anim-rise-6,
+      .sda-active .anim-fade-1,
+      .sda-active .anim-fade-2,
+      .sda-active .anim-fade-3,
+      .sda-active .anim-fade-4 { animation: none !important; opacity: 1; }
+    }
+
+    /* ---------- Editorial vertical rule (per scene) ---------- */
+    .rule {
+      position: absolute;
+      top: 64px;
+      left: 48px;
+      width: 1px;
+      height: 80px;
+      background: linear-gradient(to bottom, var(--amber-500), transparent);
+    }
+    .rule-text {
+      position: absolute;
+      top: 150px;
+      left: 66px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.24em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+    }
+
+    /* ---------- Brand strip (bottom) ---------- */
+    .brand-strip {
+      position: absolute;
+      bottom: 28px;
+      left: 48px;
+      right: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+    .brand-strip .left { display: flex; gap: 16px; align-items: center; }
+    .brand-strip .left em { color: var(--amber-700); font-style: normal; font-weight: 600; }
+    .brand-strip .sep { color: var(--amber-500); opacity: 0.5; }
+    .brand-strip .right { color: var(--text-dim); }
+
+    /* Scroll indicator (scene 1) */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 96px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .scroll-indicator .text {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.24em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .scroll-indicator .line {
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(to bottom, var(--amber-500), transparent);
+      animation: float 3s var(--ease-smooth) infinite;
+    }
+
+    /* ================================================================
+       SCENE 1 · HERO
+       ================================================================ */
+    .s1-content {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      transform: translateY(-50%);
+      padding: 0 80px;
+    }
+    .s1-content .mark {
+      margin-bottom: 28px;
+    }
+    .s1-content .title-line {
+      display: block;
+    }
+    .s1-content .title-line.amber { color: var(--amber-300); }
+
+    /* ================================================================
+       SCENE 2 · THE FOUR MINDS
+       ================================================================ */
+    .s2-content {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 80px;
+    }
+    .s2-content .head { text-align: center; margin-bottom: 64px; }
+    .s2-content .head em { color: var(--amber-300); }
+    .s2-content .head .subtitle { margin-top: 12px; }
+    .agents-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      width: 100%;
+      max-width: 1280px;
+    }
+    .agent-card {
+      padding: 24px 22px 22px;
+      background: rgba(255, 255, 255, 0.30);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(26, 20, 8, 0.03), 0 16px 40px rgba(26, 20, 8, 0.06),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.5s var(--ease-editorial), border-color 0.5s, background 0.5s, box-shadow 0.5s;
+      cursor: default;
+    }
+    /* Animated glass sheen (top highlight that moves on hover) */
+    .agent-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.5) 30%, transparent 60%);
+      transform: translateX(-100%);
+      transition: transform 0.9s var(--ease-editorial);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .agent-card:hover::before { transform: translateX(100%); }
+    .agent-card:hover {
+      transform: translateY(-8px) scale(1.012);
+      border-color: rgba(184, 133, 78, 0.55);
+      background: rgba(255, 255, 255, 0.48);
+      box-shadow: 0 4px 8px rgba(26, 20, 8, 0.06), 0 24px 56px rgba(26, 20, 8, 0.12),
+                  0 0 0 1px rgba(184, 133, 78, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+    .agent-card:active { transform: translateY(-4px) scale(0.998); }
+    /* Animated border gradient (rotates around card) */
+    .agent-card::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 20px;
+      padding: 1px;
+      background: conic-gradient(from 0deg, transparent 0%, rgba(184, 133, 78, 0.4) 25%, transparent 50%, rgba(47, 138, 99, 0.3) 75%, transparent 100%);
+      -webkit-mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
+      mask-composite: exclude;
+      opacity: 0;
+      animation: borderRotate 6s linear infinite;
+      transition: opacity 0.5s;
+      pointer-events: none;
+    }
+    .agent-card:hover::after { opacity: 0.6; }
+    @keyframes borderRotate { to { transform: rotate(360deg); } }
+
+    .agent-card .model {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--amber-100), var(--amber-300));
+      align-self: flex-start;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-weight: 700;
+      z-index: 2;
+      position: relative;
+      box-shadow: 0 2px 6px rgba(184, 133, 78, 0.3);
+      transition: transform 0.4s var(--ease-editorial);
+    }
+    .agent-card:hover .model { transform: scale(1.05); }
+    .agent-card .model::after {
+      content: "●";
+      margin-left: 6px;
+      color: var(--ok);
+      animation: pulse-glow-dim 1.6s var(--ease-smooth) infinite;
+    }
+    .agent-card .role-cn {
+      font-family: var(--font-serif-sc);
+      font-weight: 900;
+      font-size: 22px;
+      color: var(--text);
+      line-height: 1.1;
+      z-index: 2;
+      position: relative;
+      transition: color 0.4s;
+    }
+    .agent-card:hover .role-cn { color: var(--amber-700); }
+    .agent-card .role-en {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 16px;
+      color: var(--amber-700);
+      margin-top: -6px;
+      z-index: 2;
+      position: relative;
+    }
+    .agent-card .desc {
+      font-size: 12.5px;
+      line-height: 1.75;
+      color: var(--text-soft);
+      flex: 1;
+      z-index: 2;
+      position: relative;
+    }
+    .agent-card .caps {
+      display: flex; flex-wrap: wrap; gap: 5px;
+      z-index: 2;
+      position: relative;
+    }
+    .agent-card .caps span {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.06em;
+      color: var(--amber-700);
+      border: 1px solid rgba(184, 133, 78, 0.35);
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.5);
+      font-weight: 600;
+      transition: all 0.3s var(--ease-smooth);
+      cursor: pointer;
+    }
+    .agent-card .caps span:hover {
+      background: var(--amber-500);
+      color: #FAF3E7;
+      transform: translateY(-2px);
+      border-color: var(--amber-500);
+      box-shadow: 0 4px 8px rgba(184, 133, 78, 0.3);
+    }
+    .agent-card .glyph {
+      position: absolute;
+      right: -10px;
+      bottom: -34px;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 300;
+      font-size: 140px;
+      line-height: 1;
+      color: rgba(184, 133, 78, 0.12);
+      user-select: none;
+      pointer-events: none;
+      z-index: 0;
+      transition: color 0.6s, transform 0.6s var(--ease-editorial);
+    }
+    .agent-card:hover .glyph {
+      color: rgba(184, 133, 78, 0.28);
+      transform: translate(-6px, -6px) scale(1.04);
+    }
+    /* jade signal — only on the last agent card */
+    .agent-card.jade-signal .model { background: linear-gradient(135deg, var(--ok), #5fb88a); color: #FAF3E7; }
+
+    /* ================================================================
+       SCENE 3 · THE WORKFLOW · 5-stage time pipe
+       ================================================================ */
+    .s3-pipe {
+      position: absolute;
+      inset: 100px 80px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .s3-pipe .sec-head { margin-bottom: 12px; text-align: center; }
+    .s3-pipe .sec-head h2 {
+      font-family: var(--font-serif-sc);
+      font-weight: 900;
+      font-size: 56px;
+      line-height: 1.1;
+      color: var(--text);
+    }
+    .s3-pipe .sec-head h2 em {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--amber-700);
+      padding-left: 0.15em;
+    }
+    .s3-pipe .thesis {
+      text-align: center;
+      font-family: var(--font-serif-sc);
+      font-weight: 400;
+      font-size: 18px;
+      color: var(--text-soft);
+      margin-bottom: 28px;
+      letter-spacing: 0.04em;
+    }
+    .s3-pipe .thesis .k {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 500;
+      color: var(--text);
+      font-size: 1.3em;
+      padding: 0 0.2em;
+    }
+    .s3-pipe .thesis .jd { color: var(--ok); font-weight: 600; }
+    .pipe {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      padding: 0 4%;
+    }
+    .pipe::before {
+      content: "";
+      position: absolute;
+      top: 27px;
+      left: 6%;
+      right: 6%;
+      height: 1px;
+      background: rgba(184, 133, 78, 0.28);
+    }
+    .pipe::after {
+      content: "";
+      position: absolute;
+      top: 26px;
+      left: 6%;
+      height: 3px;
+      border-radius: 3px;
+      width: 88%;
+      transform-origin: left center;
+      background: linear-gradient(90deg, var(--amber-500), var(--amber-300) 70%, var(--ok));
+      box-shadow: 0 0 18px rgba(212, 165, 116, 0.6);
+    }
+    .node {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+    .node .dot {
+      width: 54px; height: 54px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      background: var(--bg-1);
+      border: 1.5px solid var(--amber-500);
+      box-shadow: 0 0 0 6px var(--bg-0), 0 0 24px rgba(184, 133, 78, 0.20);
+      flex: none;
+    }
+    .node:last-child .dot {
+      border-color: var(--ok);
+      color: var(--ok);
+      box-shadow: 0 0 0 6px var(--bg-0), 0 0 24px rgba(47, 138, 99, 0.4);
+    }
+    .node .card {
+      width: 100%;
+      border-radius: 16px;
+      padding: 14px 14px 16px;
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 2px 6px rgba(26, 20, 8, 0.04), 0 12px 32px rgba(26, 20, 8, 0.06),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 160px;
+      transition: transform 0.4s var(--ease-editorial), border-color 0.4s, background 0.4s, box-shadow 0.4s;
+    }
+    .node:hover .card {
+      transform: translateY(-6px);
+      border-color: rgba(184, 133, 78, 0.5);
+      background: rgba(255, 255, 255, 0.7);
+      box-shadow: 0 4px 8px rgba(26, 20, 8, 0.06), 0 20px 48px rgba(26, 20, 8, 0.10),
+                  0 0 0 1px rgba(184, 133, 78, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+    .node .dot {
+      transition: transform 0.4s var(--ease-editorial), box-shadow 0.4s;
+    }
+    .node:hover .dot { transform: scale(1.08); }
+    .node h3 {
+      font-family: var(--font-serif-sc);
+      font-weight: 900;
+      font-size: 16px;
+      color: var(--text);
+    }
+    .node .by {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.15em;
+      color: var(--amber-700);
+      font-weight: 600;
+    }
+    .node .by.jd { color: var(--ok); }
+    .node p {
+      font-size: 11.5px;
+      line-height: 1.7;
+      color: var(--text-soft);
+    }
+    .node .t {
+      margin-top: auto;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .s3-right { position: relative; height: 100%; display: flex; align-items: center; }
+    .demo-window {
+      width: 100%;
+      background: var(--bg-1);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+    .demo-window .titlebar {
+      display: flex; align-items: center; gap: 6px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .demo-window .titlebar .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--bg-3);
+    }
+    .demo-window .task-line {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+    .demo-window .task-line .eyebrow { color: var(--amber-500); font-size: 9px; }
+    .demo-window .typed {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 18px;
+      color: var(--text);
+      margin-bottom: 16px;
+      line-height: 1.3;
+      overflow: hidden;
+      white-space: nowrap;
+      width: 0;
+      border-right: 2px solid var(--amber-500);
+      animation: typing 3.5s steps(40, end) 1.6s forwards, cursor-blink 1s 0s infinite step-end;
+    }
+    .demo-window .agent-line {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 0;
+      font-size: 12px;
+      border-top: 1px solid var(--line);
+      opacity: 0;
+    }
+    .demo-window .agent-line .ic { font-family: var(--font-display); font-style: italic; font-size: 18px; }
+    .demo-window .agent-line .name { flex: 1; }
+    .demo-window .agent-line .progress { font-family: var(--font-mono); font-size: 11px; }
+    .demo-window .agent-line.l1 { color: var(--amber-500); animation: editorial-fade 400ms var(--ease-smooth) both; animation-delay: 5.5s; }
+    .demo-window .agent-line.l2 { color: var(--amber-500); animation: editorial-fade 400ms var(--ease-smooth) both; animation-delay: 6.2s; }
+    .demo-window .agent-line.l3 { color: var(--amber-500); animation: editorial-fade 400ms var(--ease-smooth) both; animation-delay: 6.9s; }
+    .demo-window .agent-line.l4 { color: var(--amber-700); animation: editorial-fade 400ms var(--ease-smooth) both; animation-delay: 7.6s; }
+    .demo-window .mission-result {
+      margin-top: 16px;
+      padding: 14px 18px;
+      background: linear-gradient(135deg, var(--amber-100), var(--amber-300));
+      color: #1a1408;
+      border-radius: 12px;
+      opacity: 0;
+      animation: editorial-fade 600ms var(--ease-smooth) both; animation-delay: 8.4s;
+    }
+    .demo-window .mission-result .eyebrow { color: #1a1408; }
+    .demo-window .mission-result .title { font-family: var(--font-display); font-style: italic; font-size: 20px; color: #1a1408; font-weight: 400; margin: 4px 0; }
+    .demo-window .mission-result .meta { font-family: var(--font-mono); font-size: 10px; color: #1a1408; }
+    .demo-window .done {
+      margin-top: 12px;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--ok);
+      opacity: 0;
+      animation: editorial-fade 400ms var(--ease-smooth) both; animation-delay: 9.2s;
+    }
+
+    /* ================================================================
+       SCENE 4 · FOR 57万 STUDENTS
+       ================================================================ */
+    .s4-content {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 60px;
+    }
+    .s4-grid {
+      width: 100%;
+      max-width: 1320px;
+      display: grid;
+      grid-template-columns: minmax(360px, 1.05fr) 1.5fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .s4-lead .eyebrow { margin-bottom: 14px; }
+    .s4-lead h2 em { color: var(--amber-700); }
+    .stats-row {
+      margin-top: 32px;
+      display: flex;
+      border-top: 1px solid rgba(184, 133, 78, 0.2);
+      border-bottom: 1px solid rgba(184, 133, 78, 0.2);
+    }
+    .stats-cell {
+      flex: 1;
+      padding: 18px 8px;
+      text-align: center;
+      border-right: 1px solid rgba(184, 133, 78, 0.2);
+    }
+    .stats-cell:last-child { border-right: none; }
+    .stats-cell b {
+      display: block;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 500;
+      font-size: 36px;
+      color: var(--text);
+      line-height: 1;
+    }
+    .stats-cell b.jade { color: var(--ok); }
+    .stats-cell span {
+      display: block;
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.18em;
+      color: var(--amber-700);
+      text-transform: uppercase;
+    }
+    .s4-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 100%;
+    }
+    .scenario {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 22px;
+      background: rgba(255, 255, 255, 0.32);
+      backdrop-filter: blur(24px) saturate(170%);
+      -webkit-backdrop-filter: blur(24px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 18px;
+      box-shadow: 0 2px 6px rgba(26, 20, 8, 0.03), 0 12px 32px rgba(26, 20, 8, 0.06),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      transition: transform 0.4s var(--ease-editorial), border-color 0.4s, background 0.4s, box-shadow 0.4s;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+    .scenario::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.4) 30%, transparent 60%);
+      transform: translateX(-100%);
+      transition: transform 0.8s var(--ease-editorial);
+      pointer-events: none;
+    }
+    .scenario:hover::before { transform: translateX(100%); }
+    .scenario:hover {
+      transform: translateX(12px) scale(1.01);
+      border-color: rgba(184, 133, 78, 0.5);
+      background: rgba(255, 255, 255, 0.5);
+      box-shadow: 0 4px 8px rgba(26, 20, 8, 0.06), 0 20px 48px rgba(26, 20, 8, 0.10),
+                  0 0 0 1px rgba(184, 133, 78, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+    .scenario .no {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--amber-700);
+      writing-mode: vertical-rl;
+      flex: none;
+      font-weight: 700;
+    }
+    .scenario h3 {
+      font-family: var(--font-serif-sc);
+      font-weight: 900;
+      font-size: 17px;
+      color: var(--text);
+      line-height: 1.2;
+      transition: color 0.3s;
+    }
+    .scenario:hover h3 { color: var(--amber-700); }
+    .scenario h3 small {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 13px;
+      color: var(--amber-700);
+      padding-left: 8px;
+    }
+    .scenario p {
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--text-soft);
+      margin-top: 4px;
+    }
+    .scenario .out {
+      margin-left: auto;
+      flex: none;
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      line-height: 1.9;
+      color: var(--amber-700);
+      text-transform: uppercase;
+      transition: transform 0.3s var(--ease-editorial);
+    }
+    .scenario:hover .out { transform: translateX(-4px); }
+    .scenario .out b {
+      color: var(--ok);
+      font-weight: 700;
+      font-size: 11px;
+    }
+    .scenario .out .meta { color: var(--text-muted); }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      width: 100%;
+      max-width: 1100px;
+    }
+    .stat-card {
+      padding: 40px 32px;
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: var(--shadow-card);
+    }
+    .stat-card.amber-deep { border-color: var(--amber-700); background: linear-gradient(135deg, rgba(235, 210, 164, 0.5), #FFFFFF); }
+    .stat-card.jade { border-color: var(--ok); background: linear-gradient(135deg, rgba(47, 138, 99, 0.08), #FFFFFF); }
+    .stat-card.amber-300 { border-color: var(--amber-500); background: linear-gradient(135deg, rgba(212, 165, 116, 0.20), #FFFFFF); }
+    .stat-card .label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .stat-card .v {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 96px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--amber-700);
+      margin-bottom: 12px;
+    }
+    .stat-card.jade .v { color: var(--ok); }
+    .stat-card.amber-deep .v { color: var(--amber-700); }
+    .stat-card .desc {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .stat-card .source {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--text-dim);
+      letter-spacing: 0.12em;
+    }
+
+    /* ================================================================
+       SCENE 5 · GET STARTED
+       ================================================================ */
+    .s5-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      width: 100%;
+      padding: 0 80px;
+    }
+    .s5-content .title em { color: var(--amber-300); }
+    .s5-content .body { margin: 24px auto 40px; max-width: 600px; }
+    .s5-content .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 36px;
+      background: var(--amber-500);
+      color: #FAF3E7;
+      border: 0;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 8px 32px var(--glow-amber);
+      animation: pulse-glow 2.4s var(--ease-smooth) infinite;
+    }
+    .s5-content .secondary {
+      display: inline-block;
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .s5-content .secondary a {
+      color: var(--amber-700);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* ================================================================
+       INNER PRODUCT SCREENS (6-13) — 万镜一刻 工作台
+       ================================================================ */
+    .ui-screen {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      display: grid;
+      grid-template-rows: 56px 1fr 32px;
+      background: var(--bg-0);
+    }
+    .ui-screen .ui-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      background: rgba(255, 255, 255, 0.85);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .ui-screen .ui-topbar .logo {
+      display: flex; align-items: center; gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .ui-screen .ui-topbar .logo-mark {
+      width: 22px; height: 22px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--amber-100), var(--amber-500));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-style: italic;
+      font-size: 12px;
+      color: #1a1408;
+    }
+    .ui-screen .ui-topbar .logo em { color: var(--amber-700); font-style: italic; font-weight: 300; font-family: var(--font-display); }
+    .ui-screen .ui-topbar .crumb {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .ui-screen .ui-topbar .crumb em { color: var(--amber-700); font-style: normal; }
+
+    /* ---------- Fixed atmosphere layers (canvas + vignette + grain) ---------- */
+    .vignette {
+      position: fixed; inset: 0; z-index: 2; pointer-events: none;
+      background: radial-gradient(ellipse 120% 90% at 50% 50%, transparent 60%, rgba(10, 6, 2, 0.18) 100%);
+    }
+    .grain {
+      position: fixed; inset: -50%; width: 200%; height: 200%;
+      z-index: 3; pointer-events: none; opacity: 0.4;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.42 0 0 0 0 0.30 0 0 0 0 0.16 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      animation: grainShift 0.9s steps(3) infinite;
+    }
+    @keyframes grainShift {
+      0% { transform: translate(0, 0); }
+      33% { transform: translate(-2.5%, 1.5%); }
+      66% { transform: translate(1.5%, -2%); }
+      100% { transform: translate(0, 0); }
+    }
+    /* Global WebGL canvas (single, fixed, drives all 13 scenes via uScroll) */
+    #gl-atmosphere {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 0; display: block; pointer-events: none;
+    }
+    .ui-screen .ui-topbar .right {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .ui-screen .ui-topbar .right .avatar {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--amber-300), var(--amber-500));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; color: #1a1408;
+    }
+    .ui-screen .ui-topbar .right .meter {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-soft);
+      padding: 3px 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+    }
+    .ui-screen .ui-topbar .right .meter em { color: var(--ok); font-style: normal; font-weight: 700; }
+    .ui-screen .ui-status {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      background: rgba(245, 235, 215, 0.5);
+      border-top: 1px solid var(--line);
+    }
+    .ui-screen .ui-status .left, .ui-screen .ui-status .right { display: flex; gap: 16px; align-items: center; }
+    .ui-screen .ui-status .ok { color: var(--ok); }
+    .ui-screen .ui-status .live::before {
+      content: ""; display: inline-block; width: 6px; height: 6px;
+      border-radius: 50%; background: var(--ok); margin-right: 6px;
+      box-shadow: 0 0 6px var(--ok);
+      animation: pulse-glow-dim 1.4s var(--ease-smooth) infinite;
+    }
+
+    /* ----- Common UI panels ----- */
+    .ui-panel {
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* ----- Common image utilities ----- */
+    .img-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .img-warm {
+      filter: contrast(0.95) saturate(1.05) sepia(0.08);
+    }
+    .img-grayscale-warm {
+      filter: contrast(0.9) saturate(0.7) sepia(0.12) brightness(1.02);
+    }
+    .img-overlay-amber::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(184, 133, 78, 0.18), rgba(212, 165, 116, 0.08));
+      pointer-events: none;
+    }
+    .img-frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    /* ================================================================
+       SCENE 6 · LOGIN · 学生认证
+       ================================================================ */
+    .s6-content {
+      position: absolute; inset: 56px 0 32px 0;
+      display: grid; grid-template-columns: 1fr 1fr;
+    }
+    .s6-left {
+      display: flex; flex-direction: column;
+      justify-content: center; padding: 0 100px;
+      position: relative;
+    }
+    .s6-left::before {
+      content: ""; position: absolute;
+      top: 0; right: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--amber-500) 30%, var(--amber-500) 70%, transparent);
+      opacity: 0.4;
+    }
+    .s6-left .eyebrow { margin-bottom: 20px; }
+    .s6-left h1 { font-family: var(--font-display); font-style: italic; font-weight: 300; font-size: 72px; line-height: 1; letter-spacing: -0.03em; color: var(--text); margin-bottom: 24px; }
+    .s6-left h1 em { color: var(--amber-700); }
+    .s6-left .body { color: var(--text-soft); max-width: 420px; margin-bottom: 32px; }
+    .s6-left .badges { display: flex; gap: 12px; flex-wrap: wrap; }
+    .s6-left .badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.6);
+    }
+    .s6-left .badge em { color: var(--amber-700); font-style: normal; font-weight: 700; }
+    .s6-right {
+      display: flex; align-items: center; justify-content: center;
+      padding: 40px;
+    }
+    .login-card {
+      width: 100%; max-width: 420px;
+      padding: 40px 36px;
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow-card);
+    }
+    .login-card .eyebrow { color: var(--text-muted); margin-bottom: 8px; }
+    .login-card h2 { font-family: var(--font-display); font-style: italic; font-weight: 300; font-size: 32px; letter-spacing: -0.02em; color: var(--text); margin-bottom: 28px; }
+    .login-card .field { margin-bottom: 18px; }
+    .login-card .field label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .login-card .field input {
+      width: 100%;
+      padding: 12px 14px;
+      background: var(--bg-0);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      outline: none;
+    }
+    .login-card .field input:focus { border-color: var(--amber-500); }
+    .login-card .student-banner {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 14px;
+      background: linear-gradient(135deg, rgba(47, 138, 99, 0.10), rgba(255, 255, 255, 0.6));
+      border: 1px solid var(--ok);
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    .login-card .student-banner .check {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: var(--ok);
+      color: #FAF3E7;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700;
+    }
+    .login-card .student-banner .text {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 500;
+    }
+    .login-card .student-banner .text em { color: var(--ok); font-style: normal; font-weight: 700; }
+    .login-card .submit {
+      width: 100%;
+      padding: 14px;
+      background: var(--amber-500);
+      color: #FAF3E7;
+      border: 0;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .login-card .alt { margin-top: 20px; text-align: center; font-size: 12px; color: var(--text-muted); }
+    .login-card .alt a { color: var(--amber-700); text-decoration: none; font-weight: 600; }
+
+    /* ================================================================
+       SCENE 7 · WORKBENCH · 创作工作台
+       ================================================================ */
+    .s7-layout {
+      position: absolute; inset: 56px 0 32px 0;
+      display: grid;
+      grid-template-columns: 220px 1fr 320px;
+    }
+    .s7-sidebar {
+      background: rgba(255, 255, 255, 0.5);
+      border-right: 1px solid var(--line);
+      padding: 16px 12px;
+      overflow: hidden;
+    }
+    .s7-sidebar .group { margin-bottom: 18px; }
+    .s7-sidebar .label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+      padding: 0 8px;
+    }
+    .s7-sidebar .item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 6px 8px;
+      font-size: 12px;
+      color: var(--text-soft);
+      border-radius: 6px;
+    }
+    .s7-sidebar .item.active { background: rgba(212, 165, 116, 0.18); color: var(--amber-700); font-weight: 600; }
+    .s7-sidebar .item .ic { font-family: var(--font-display); font-style: italic; font-size: 13px; opacity: 0.8; }
+    .s7-canvas {
+      position: relative;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(212, 165, 116, 0.10), transparent 40%),
+        radial-gradient(circle at 70% 80%, rgba(47, 138, 99, 0.06), transparent 40%),
+        var(--bg-0);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px;
+    }
+    .s7-canvas .preview-card {
+      width: 100%; max-width: 540px;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, var(--amber-100), var(--amber-300));
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      box-shadow: var(--shadow-card);
+    }
+    .s7-canvas .preview-card .play {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: rgba(26, 20, 8, 0.92);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; color: var(--bg-0);
+      box-shadow: 0 0 0 8px rgba(26, 20, 8, 0.12);
+    }
+    .s7-canvas .preview-card .stamp {
+      position: absolute; top: 16px; left: 16px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      padding: 4px 8px;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 4px;
+    }
+    .s7-canvas .preview-card .runtime {
+      position: absolute; bottom: 16px; right: 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--amber-700);
+    }
+    .s7-canvas .timeline {
+      width: 100%; max-width: 540px;
+      margin-top: 18px;
+      display: flex; gap: 4px;
+    }
+    .s7-canvas .timeline .seg {
+      height: 8px;
+      background: linear-gradient(90deg, var(--amber-300), var(--amber-700));
+      border-radius: 4px;
+      opacity: 0.85;
+    }
+    .s7-canvas .timeline .seg.dim { background: rgba(184, 133, 78, 0.2); }
+    .s7-properties {
+      background: rgba(255, 255, 255, 0.5);
+      border-left: 1px solid var(--line);
+      padding: 20px 18px;
+    }
+    .s7-properties .section { margin-bottom: 22px; }
+    .s7-properties .section .label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .s7-properties .row {
+      display: flex; justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-soft);
+      padding: 4px 0;
+    }
+    .s7-properties .row em { color: var(--amber-700); font-style: normal; font-weight: 700; }
+    .s7-properties .agent-pill {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 10px;
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin-bottom: 6px;
+      font-size: 11px;
+    }
+    .s7-properties .agent-pill .ic { font-family: var(--font-display); font-style: italic; font-size: 14px; color: var(--amber-700); }
+    .s7-properties .agent-pill .name { flex: 1; color: var(--text-soft); }
+    .s7-properties .agent-pill .progress { font-family: var(--font-mono); font-size: 10px; color: var(--ok); font-weight: 700; }
+
+    /* ================================================================
+       SCENE 8 · TEMPLATE LIBRARY · 模板库
+       ================================================================ */
+    .s8-content {
+      position: absolute; inset: 56px 0 32px 0;
+      padding: 32px 40px;
+      overflow: hidden;
+    }
+    .s8-content .head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 24px; }
+    .s8-content .head h2 { font-family: var(--font-display); font-style: italic; font-weight: 300; font-size: 48px; line-height: 1; letter-spacing: -0.02em; color: var(--text); }
+    .s8-content .head h2 em { color: var(--amber-700); }
+    .s8-content .head .search {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 14px;
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .s8-content .tags { display: flex; gap: 8px; margin-bottom: 20px; }
+    .s8-content .tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--bg-1);
+    }
+    .s8-content .tag.active { color: var(--amber-700); border-color: var(--amber-500); background: rgba(212, 165, 116, 0.15); font-weight: 700; }
+    .s8-content .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .s8-content .card {
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow-soft);
+    }
+    .s8-content .card.featured { grid-column: span 2; grid-row: span 2; }
+    .s8-content .card .thumb {
+      aspect-ratio: 16/9;
+      background: linear-gradient(135deg, var(--bg-2), var(--bg-3));
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .s8-content .card.featured .thumb { aspect-ratio: 16/9; }
+    .s8-content .card .thumb .ic {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 300;
+      font-size: 56px;
+      color: var(--amber-700);
+      opacity: 0.6;
+    }
+    .s8-content .card.featured .thumb .ic { font-size: 96px; }
+    .s8-content .card .info { padding: 12px 14px; }
+    .s8-content .card .info .name { font-size: 13px; color: var(--text); margin-bottom: 4px; font-weight: 600; }
+    .s8-content .card .info .meta { font-family: var(--font-mono); font-size: 9px; color: var(--text-muted); letter-spacing: 0.12em; text-transform: uppercase; }
+    .s8-content .card .badge-top {
+      position: absolute; top: 8px; left: 8px;
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #1a1408;
+      background: var(--amber-300);
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+    .s8-content .card .badge-jade {
+      position: absolute; top: 8px; right: 8px;
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #FAF3E7;
+      background: var(--ok);
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+
+    /* ================================================================
+       SCENE 9 · AGENT COLLAB · 4 Agent 实时协作
+       ================================================================ */
+    .s9-content {
+      position: absolute; inset: 56px 0 32px 0;
+      padding: 32px 60px;
+      display: flex; flex-direction: column;
+    }
+    .s9-content .head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 24px; }
+    .s9-content .head h2 { font-family: var(--font-display); font-style: italic; font-weight: 300; font-size: 48px; line-height: 1; letter-spacing: -0.02em; color: var(--text); }
+    .s9-content .head h2 em { color: var(--amber-700); }
+    .s9-content .head .live-tag {
+      display: flex; align-items: center; gap: 8px;
+      padding: 6px 14px;
+      background: rgba(47, 138, 99, 0.10);
+      border: 1px solid var(--ok);
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ok);
+      font-weight: 700;
+    }
+    .s9-content .head .live-tag::before {
+      content: ""; display: inline-block; width: 6px; height: 6px;
+      border-radius: 50%; background: var(--ok);
+      box-shadow: 0 0 6px var(--ok);
+    }
+    .s9-agents {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+      margin-bottom: 18px;
+    }
+    .s9-agent {
+      padding: 20px;
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      position: relative;
+      box-shadow: var(--shadow-soft);
+    }
+    .s9-agent .ic {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 300;
+      font-size: 40px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .s9-agent.amber-deep .ic { color: var(--amber-700); }
+    .s9-agent.amber-300 .ic { color: var(--amber-500); }
+    .s9-agent.amber-500 .ic { color: var(--amber-700); }
+    .s9-agent.amber-700 .ic { color: var(--amber-700); }
+    .s9-agent .name { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .s9-agent .task { font-size: 11px; color: var(--text-muted); margin-bottom: 12px; min-height: 28px; }
+    .s9-agent .progress-track {
+      height: 3px; background: rgba(26, 20, 8, 0.08);
+      border-radius: 2px; overflow: hidden;
+    }
+    .s9-agent .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--amber-500), var(--amber-100));
+      border-radius: 2px;
+    }
+    .s9-agent .pct {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--amber-700);
+      margin-top: 6px;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+    .s9-stream {
+      flex: 1;
+      padding: 20px 24px;
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .s9-stream .label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .s9-stream .line {
+      display: flex; gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.6;
+      color: var(--text-soft);
+    }
+    .s9-stream .line .who {
+      color: var(--amber-700);
+      width: 60px; flex-shrink: 0;
+      font-weight: 700;
+    }
+    .s9-stream .line .what { flex: 1; }
+    .s9-stream .line .what.ok { color: var(--ok); }
+    .s9-stream .line .what em { color: var(--amber-700); font-style: italic; font-weight: 600; }
+
+    /* ================================================================
+       SCENE 10 · TIMELINE EDITOR · 时间线
+       ================================================================ */
+    .s10-content {
+      position: absolute; inset: 56px 0 32px 0;
+      display: grid;
+      grid-template-rows: 1fr 200px;
+    }
+    .s10-preview {
+      background: linear-gradient(180deg, rgba(212, 165, 116, 0.06), transparent);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .s10-preview .frame {
+      width: 540px; aspect-ratio: 16/9;
+      background:
+        linear-gradient(135deg, var(--amber-100), var(--amber-300));
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-card);
+    }
+    .s10-preview .frame .title {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 300;
+      font-size: 28px;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .s10-preview .frame .title em { color: var(--amber-700); }
+    .s10-preview .frame .sub {
+      position: absolute; bottom: 16px; left: 16px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(26, 20, 8, 0.7);
+    }
+    .s10-preview .frame .scrub {
+      position: absolute; bottom: -2px; left: 50%;
+      width: 1px; height: 12px;
+      background: var(--amber-700);
+      transform: translateX(-50%);
+    }
+    .s10-editor {
+      background: rgba(255, 255, 255, 0.85);
+      border-top: 1px solid var(--line);
+      padding: 12px 24px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .s10-editor .ruler {
+      display: flex; justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--text-dim);
+      letter-spacing: 0.08em;
+      padding: 0 2px;
+    }
+    .s10-editor .ruler span { width: 50px; text-align: left; }
+    .s10-editor .track {
+      display: flex; gap: 4px;
+      align-items: center;
+      height: 28px;
+    }
+    .s10-editor .track .name {
+      width: 60px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .s10-editor .track .lane {
+      flex: 1; height: 20px;
+      background: var(--bg-0);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      position: relative;
+    }
+    .s10-editor .track .clip {
+      position: absolute; top: 0; bottom: 0;
+      border-radius: 3px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: #1a1408;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .s10-editor .track.amber .clip { background: linear-gradient(90deg, var(--amber-100), var(--amber-300)); }
+    .s10-editor .track.jade .clip { background: linear-gradient(90deg, #b5e5cb, var(--ok)); color: #1a1408; }
+    .s10-editor .track.cream .clip { background: linear-gradient(90deg, #efe3c8, #b89968); }
+
+    /* ================================================================
+       SCENE 11 · AI GENERATING · 生成中
+       ================================================================ */
+    .s11-content {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column;
+      background:
+        radial-gradient(ellipse at 50% 50%, rgba(212, 165, 116, 0.20), transparent 50%);
+    }
+    .s11-content .visual {
+      position: relative;
+      width: 280px; height: 280px;
+      margin-bottom: 32px;
+    }
+    .s11-content .ring {
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      border: 1px solid var(--amber-500);
+      opacity: 0.4;
+      animation: ring-pulse 2.4s var(--ease-smooth) infinite;
+    }
+    .s11-content .ring:nth-child(2) { animation-delay: 0.4s; }
+    .s11-content .ring:nth-child(3) { animation-delay: 0.8s; }
+    .s11-content .ring:nth-child(4) { animation-delay: 1.2s; }
+    @keyframes ring-pulse {
+      0% { transform: scale(0.6); opacity: 0.6; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+    .s11-content .core {
+      position: absolute; inset: 30%;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--amber-300) 0%, var(--amber-700) 100%);
+      box-shadow: 0 0 60px var(--glow-amber);
+      animation: float 3s var(--ease-smooth) infinite;
+    }
+    .s11-content .ic {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 300;
+      font-size: 80px;
+      color: var(--bg-0);
+      letter-spacing: -0.04em;
+    }
+    .s11-content h2 {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 300;
+      font-size: 56px;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .s11-content h2 em { color: var(--amber-700); }
+    .s11-content .sub {
+      font-size: 14px;
+      color: var(--text-soft);
+      margin-bottom: 32px;
+    }
+    .s11-content .sub em { color: var(--amber-700); font-style: italic; font-weight: 600; }
+    .s11-content .progress {
+      width: 360px;
+      margin: 0 auto;
+    }
+    .s11-content .progress .bar {
+      height: 3px;
+      background: rgba(26, 20, 8, 0.10);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .s11-content .progress .fill {
+      width: 62%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--amber-500), var(--amber-100));
+      border-radius: 2px;
+    }
+    .s11-content .progress .pct {
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--amber-700);
+      font-weight: 700;
+    }
+    .s11-content .agents-line {
+      margin-top: 24px;
+      display: flex; gap: 24px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .s11-content .agents-line span.done { color: var(--ok); font-weight: 700; }
+    .s11-content .agents-line span.active { color: var(--amber-700); font-weight: 700; }
+
+    /* ================================================================
+       SCENE 12 · EXPORT / SHARE
+       ================================================================ */
+    .s12-content {
+      position: absolute; inset: 56px 0 32px 0;
+      display: grid; grid-template-columns: 1.1fr 0.9fr;
+      gap: 0;
+    }
+    .s12-left {
+      padding: 32px 40px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .s12-left .eyebrow { margin-bottom: 12px; }
+    .s12-left h2 { font-family: var(--font-display); font-style: italic; font-weight: 300; font-size: 64px; line-height: 1; letter-spacing: -0.02em; color: var(--text); margin-bottom: 16px; }
+    .s12-left h2 em { color: var(--amber-700); }
+    .s12-left .body { color: var(--text-soft); max-width: 460px; margin-bottom: 28px; }
+    .s12-left .stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+      max-width: 460px;
+    }
+    .s12-left .stat {
+      padding: 14px 16px;
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      box-shadow: var(--shadow-soft);
+    }
+    .s12-left .stat .label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .s12-left .stat .v {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 300;
+      font-size: 32px;
+      color: var(--amber-700);
+      line-height: 1;
+    }
+    .s12-left .stat.jade .v { color: var(--ok); }
+    .s12-right {
+      display: flex; align-items: center; justify-content: center;
+      padding: 40px;
+      background: rgba(245, 235, 215, 0.5);
+    }
+    .s12-export-card {
+      width: 100%; max-width: 440px;
+      padding: 32px;
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow-card);
+    }
+    .s12-export-card .label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .s12-export-card .format {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;
+      margin-bottom: 18px;
+    }
+    .s12-export-card .fmt {
+      padding: 12px 8px;
+      text-align: center;
+      background: var(--bg-0);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+    .s12-export-card .fmt.active { border-color: var(--amber-500); color: var(--amber-700); background: rgba(212, 165, 116, 0.15); font-weight: 600; }
+    .s12-export-card .fmt .v { font-family: var(--font-mono); font-size: 9px; color: var(--text-muted); margin-top: 4px; letter-spacing: 0.1em; }
+    .s12-export-card .quality {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-0);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+    .s12-export-card .quality em { color: var(--ok); font-style: normal; font-weight: 700; }
+    .s12-export-card .share-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 16px;
+      background: linear-gradient(135deg, var(--amber-100), var(--amber-300));
+      border-radius: 10px;
+      color: #1a1408;
+      margin-bottom: 12px;
+    }
+    .s12-export-card .share-row .text { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; }
+    .s12-export-card .share-row .ic { font-size: 16px; }
+    .s12-export-card .secondary {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .s12-export-card .secondary a { color: var(--amber-700); text-decoration: none; font-weight: 600; }
+
+    /* ================================================================
+       SCENE 13 · PROFILE / METER
+       ================================================================ */
+    .s13-content {
+      position: absolute; inset: 56px 0 32px 0;
+      padding: 32px 60px;
+      display: grid; grid-template-columns: 360px 1fr;
+      gap: 32px;
+    }
+    .s13-profile {
+      padding: 28px;
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+    .s13-profile .avatar-lg {
+      width: 80px; height: 80px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--amber-100), var(--amber-500));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 300;
+      font-size: 36px;
+      color: #1a1408;
+    }
+    .s13-profile .name {
+      font-family: var(--font-sans);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .s13-profile .role {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 13px;
+      color: var(--text-soft);
+      margin-bottom: 12px;
+    }
+    .s13-profile .verify {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px;
+      background: rgba(47, 138, 99, 0.12);
+      border: 1px solid var(--ok);
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ok);
+      font-weight: 700;
+    }
+    .s13-profile .verify::before { content: "✓"; font-weight: 700; }
+    .s13-profile .edit {
+      display: block; width: 100%;
+      margin-top: 18px;
+      padding: 10px;
+      background: var(--bg-0);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--text-soft);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .s13-meters { display: flex; flex-direction: column; gap: 16px; }
+    .s13-meter {
+      padding: 24px 28px;
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow-soft);
+    }
+    .s13-meter .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .s13-meter .head .label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .s13-meter .head .source {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--text-dim);
+    }
+    .s13-meter .head .v {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 300;
+      font-size: 56px;
+      line-height: 1;
+      color: var(--amber-700);
+    }
+    .s13-meter.jade .head .v { color: var(--ok); }
+    .s13-meter .bar {
+      height: 4px;
+      background: rgba(26, 20, 8, 0.10);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .s13-meter .bar .fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--amber-500), var(--amber-100));
+      border-radius: 2px;
+    }
+    .s13-meter.jade .bar .fill { background: linear-gradient(90deg, var(--ok), #b5e5cb); }
+    .s13-meter .meta {
+      display: flex; justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+    }
+    .s13-meter .meta em { color: var(--amber-700); font-style: normal; font-weight: 700; }
+    .s13-meter.jade .meta em { color: var(--ok); }
+  </style>
+</head>
+<body>
+  <canvas id="gl-atmosphere" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main class="showcase sda-active">
+
+    <!-- ================================================================
+         SCENE 1 · HERO
+         "Tell stories, not slides."
+         ================================================================ -->
+    <section class="scene" id="scene-01">
+      <canvas class="scene-canvas" id="bg-1"></canvas>
+
+      <div class="top-bar">
+        <div class="brand">
+          <div class="brand-mark">W</div>
+          <div class="brand-name">万镜一刻 <em>WonderClip</em></div>
+        </div>
+        <div class="nav">
+          <a href="#scene-02">Four Minds</a>
+          <a href="#scene-03">Workflow</a>
+          <a href="#scene-04">Students</a>
+          <a href="#scene-05">Get Started</a>
+        </div>
+        <a href="#scene-05" class="nav-cta">登录 →</a>
+      </div>
+
+      <div class="rule"></div>
+      <div class="rule-text">N° 01 · HERO</div>
+
+      <div class="aigc-strip anim-fade-1">
+        <span class="dot"></span>
+        <span class="label">AIGC</span>
+        <span class="chain">
+          <span><em>万镜一刻</em></span>
+          <span class="sep">▸</span>
+          <span>通义千问 <em>QWEN-MAX</em></span>
+          <span class="sep">▸</span>
+          <span>通义万相 <em>WANX-2.6</em></span>
+          <span class="sep">▸</span>
+          <span>通义听悟 <em>TINGWU</em></span>
+          <span class="sep">▸</span>
+          <span>通义灵码 <em>LINGMA</em></span>
+        </span>
+        <span class="decl">全链路留痕 · 大广赛合规</span>
+      </div>
+
+      <div class="s1-content">
+        <div class="eyebrow mark anim-rise-1" style="display:flex;align-items:center;gap:16px;justify-content:center">
+          <span style="width:48px;height:1px;background:linear-gradient(90deg,transparent,var(--amber-500))"></span>
+          第 18 届全国大学生广告艺术大赛 · AI 无界 创意赋新章
+          <span style="width:48px;height:1px;background:linear-gradient(90deg,var(--amber-500),transparent)"></span>
+        </div>
+        <h1 class="display-hero anim-rise-2">万镜一刻</h1>
+        <div class="hero-en anim-rise-2">WonderClip</div>
+        <p class="body-text anim-rise-3" style="margin-top: 32px; max-width: 580px; text-align:center;">
+          阿里云通义系列 <strong style="color:var(--text);font-weight:600">四智体协同</strong>的 AI 视频创作工作台。<br>
+          万种镜头语言,在<span style="color:var(--ok);font-weight:600">一刻钟</span>内,从一句命题折叠为一支成片。
+        </p>
+        <div class="anim-rise-4" style="display:flex;gap:14px;margin-top:18px;flex-wrap:wrap;justify-content:center">
+          <a href="#scene-03" class="btn-amber" style="display:inline-flex;align-items:center;gap:10px;padding:14px 32px;border-radius:99px;background:linear-gradient(135deg,var(--amber-100),var(--amber-500));color:var(--text);font-family:var(--font-sans);font-size:14px;font-weight:600;letter-spacing:0.04em;text-decoration:none;box-shadow:0 8px 32px rgba(184,133,78,.35),inset 0 1px 0 rgba(255,255,255,.5)">开始一刻 ↓</a>
+          <a href="#scene-02" class="btn-glass" style="display:inline-flex;align-items:center;gap:10px;padding:14px 32px;border-radius:99px;background:rgba(255,255,255,.6);color:var(--text);border:1px solid var(--line);font-family:var(--font-sans);font-size:14px;font-weight:500;letter-spacing:0.04em;text-decoration:none;backdrop-filter:blur(12px)">认识四智体</a>
+        </div>
+
+        <!-- Decorative film strip image (real Unsplash hotlink) -->
+        <div class="anim-fade-3" style="margin-top:36px;display:flex;gap:8px;justify-content:center;align-items:center;opacity:0.85">
+          <div style="width:60px;height:60px;border-radius:8px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-soft);background:linear-gradient(135deg,var(--amber-100),var(--amber-300))">
+            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=120&h=120&fit=crop&q=80&auto=format" alt="film" class="img-cover" style="width:60px;height:60px" loading="lazy">
+          </div>
+          <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.2em;color:var(--text-muted);text-transform:uppercase;line-height:1.4">
+            cinematic<br>
+            amber tone<br>
+            16:9 · 4K
+          </div>
+          <div style="width:60px;height:60px;border-radius:8px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-soft);background:linear-gradient(135deg,var(--amber-100),var(--amber-300))">
+            <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=120&h=120&fit=crop&q=80&auto=format" alt="studio" class="img-cover" style="width:60px;height:60px" loading="lazy">
+          </div>
+          <div style="width:60px;height:60px;border-radius:8px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-soft);background:linear-gradient(135deg,var(--amber-100),var(--amber-300))">
+            <img src="https://images.unsplash.com/photo-1518929458119-e5bf444c30f4?w=120&h=120&fit=crop&q=80&auto=format" alt="clapboard" class="img-cover" style="width:60px;height:60px" loading="lazy">
+          </div>
+          <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.2em;color:var(--text-muted);text-transform:uppercase;line-height:1.4">
+            4-agent<br>
+            realtime<br>
+            30s short
+          </div>
+          <div style="width:60px;height:60px;border-radius:8px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-soft);background:linear-gradient(135deg,var(--amber-100),var(--amber-300))">
+            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=120&h=120&fit=crop&q=80&auto=format" alt="film2" class="img-cover" style="width:60px;height:60px" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-indicator anim-fade-4">
+        <span class="text">SCROLL</span>
+        <div class="line"></div>
+      </div>
+
+      <div class="brand-strip">
+        <div class="left">
+          <span><em>阿里云</em> × <em>通义系列</em> × <em>字由</em></span><span class="sep">·</span><span>AIGC 联合创作</span>
+        </div>
+        <div class="right">SCENE 01 / 05</div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENE 2 · THE FOUR MINDS
+         ================================================================ -->
+    <section class="scene" id="scene-02">
+      <canvas class="scene-canvas" id="bg-2"></canvas>
+
+      <div class="top-bar">
+        <div class="brand">
+          <div class="brand-mark">W</div>
+          <div class="brand-name">万镜一刻 <em>WonderClip</em></div>
+        </div>
+        <div class="nav">
+          <a href="#scene-01">Hero</a>
+          <a href="#scene-03">Workflow</a>
+          <a href="#scene-04">Students</a>
+          <a href="#scene-05">Get Started</a>
+        </div>
+        <a href="#scene-05" class="nav-cta">登录 →</a>
+      </div>
+
+      <div class="rule"></div>
+      <div class="rule-text">N° 02 · MINDS</div>
+
+      <div class="aigc-strip">
+        <span class="dot"></span>
+        <span class="label">AIGC</span>
+        <span class="chain">千问 <em>·</em> 万相 <em>·</em> 听悟 <em>·</em> 灵码</span>
+      </div>
+
+      <div class="s2-content">
+        <div class="head">
+          <div class="eyebrow anim-rise-1">— THE FOUR MINDS · 四智体</div>
+          <h2 class="display-h2 anim-rise-2" style="font-size: 96px; margin-top: 16px;">四智体 <em>One Crew, One Take.</em></h2>
+        </div>
+
+        <div class="agents-row">
+          <div class="agent-card sda-card">
+            <span class="model">通义千问 · QWEN-MAX</span>
+            <h3 class="role-cn">编剧智能体</h3>
+            <div class="role-en">The Screenwriter</div>
+            <p class="desc">读懂命题与品牌策略单,产出三幕剧本、分镜脚本与口播文案。每一稿都附带创意意图说明,供全组共享。</p>
+            <div class="caps"><span>命题解析</span><span>三幕剧本</span><span>分镜脚本</span><span>多版 A/B</span></div>
+            <div class="glyph">Q</div>
+          </div>
+          <div class="agent-card sda-card">
+            <span class="model">通义万相 · WANX-2.6</span>
+            <h3 class="role-cn">导演智能体</h3>
+            <div class="role-en">The Director</div>
+            <p class="desc">把分镜逐条折叠为镜头:图生视频、运镜控制、风格一致性锁定。万种镜头语言,一次取景。</p>
+            <div class="caps"><span>文/图生视频</span><span>运镜控制</span><span>风格锁</span><span>角色一致性</span></div>
+            <div class="glyph">W</div>
+          </div>
+          <div class="agent-card sda-card">
+            <span class="model">通义听悟 · TINGWU</span>
+            <h3 class="role-cn">声音智能体</h3>
+            <div class="role-en">The Sound Stage</div>
+            <p class="desc">口播配音、字幕对轨、节奏点标记。听懂素材里的每一句话,让声画在帧级精度上咬合。</p>
+            <div class="caps"><span>AI 配音</span><span>字幕对轨</span><span>节奏标记</span><span>多语种</span></div>
+            <div class="glyph">T</div>
+          </div>
+          <div class="agent-card jade-signal sda-card">
+            <span class="model">通义灵码 · LINGMA</span>
+            <h3 class="role-cn">剪辑工程智能体</h3>
+            <div class="role-en">The Cutting Room</div>
+            <p class="desc">生成可复跑的剪辑脚本与渲染管线:转场、调色、合成、导出,全程代码留痕,可审计、可回滚。</p>
+            <div class="caps"><span>剪辑脚本</span><span>批量渲染</span><span>留痕审计</span><span>一键导出</span></div>
+            <div class="glyph">L</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="brand-strip">
+        <div class="left">
+          <span><em>阿里云</em> × <em>通义系列</em> × <em>字由</em></span><span class="sep">·</span><span>AIGC 联合创作</span>
+        </div>
+        <div class="right">SCENE 02 / 05</div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENE 3 · THE WORKFLOW
+         ================================================================ -->
+    <section class="scene" id="scene-03">
+      <div class="top-bar">
+        <div class="brand">
+          <div class="brand-mark">W</div>
+          <div class="brand-name">万镜一刻 <em>WonderClip</em></div>
+        </div>
+        <div class="nav">
+          <a href="#scene-01">Hero</a>
+          <a href="#scene-02">Minds</a>
+          <a href="#scene-04">Students</a>
+          <a href="#scene-05">Get Started</a>
+        </div>
+        <a href="#scene-05" class="nav-cta">登录 →</a>
+      </div>
+
+      <div class="rule"></div>
+      <div class="rule-text">N° 03 · WORKFLOW</div>
+
+      <div class="aigc-strip">
+        <span class="dot"></span>
+        <span class="label">AIGC</span>
+        <span class="chain">
+          <span>通义千问 <em>QWEN-MAX</em></span>
+          <span class="sep">▸</span>
+          <span>通义万相 <em>WANX-2.6</em></span>
+          <span class="sep">▸</span>
+          <span>通义听悟 <em>TINGWU</em></span>
+          <span class="sep">▸</span>
+          <span>通义灵码 <em>LINGMA</em></span>
+        </span>
+        <span class="decl">SCENE 03 / WORKFLOW</span>
+      </div>
+
+      <div class="s3-pipe">
+        <div class="sec-head">
+          <div class="eyebrow anim-rise-1">— THE WORKFLOW · 一刻成片</div>
+          <h2 class="anim-rise-2">一刻成片 <em>fifteen minutes, one cut.</em></h2>
+        </div>
+        <p class="thesis anim-rise-3">古人计时,<span class="k">一刻 = 15 分钟</span>。我们把整条片场,折叠进这<span class="jd">一刻</span>。</p>
+
+        <div class="pipe">
+          <div class="node anim-rise-3">
+            <div class="dot">00'</div>
+            <div class="card">
+              <h3>命题输入</h3>
+              <div class="by">BRIEF · 你</div>
+              <p>粘贴大广赛命题或品牌策略单,圈定时长、画幅与投放媒介。</p>
+              <div class="t">T+0:00</div>
+            </div>
+          </div>
+          <div class="node anim-rise-3">
+            <div class="dot">03'</div>
+            <div class="card">
+              <h3>剧本分镜</h3>
+              <div class="by">通义千问</div>
+              <p>三幕结构 + 逐镜脚本,创意意图全程留档,可逐条改写。</p>
+              <div class="t">T+3:00</div>
+            </div>
+          </div>
+          <div class="node anim-rise-4">
+            <div class="dot">09'</div>
+            <div class="card">
+              <h3>镜头生成</h3>
+              <div class="by">通义万相</div>
+              <p>分镜并行生成视频片段,风格锁与角色一致性贯穿全片。</p>
+              <div class="t">T+9:00</div>
+            </div>
+          </div>
+          <div class="node anim-rise-4">
+            <div class="dot">12'</div>
+            <div class="card">
+              <h3>声画合轨</h3>
+              <div class="by">通义听悟</div>
+              <p>配音、字幕、节奏点自动对齐,帧级声画咬合。</p>
+              <div class="t">T+12:00</div>
+            </div>
+          </div>
+          <div class="node anim-rise-5">
+            <div class="dot">15'</div>
+            <div class="card">
+              <h3>成片交付</h3>
+              <div class="by jd">通义灵码 · DONE</div>
+              <p>渲染导出 + AIGC 全链路报告,直接符合参赛申报要求。</p>
+              <div class="t">T+15:00 · 一刻</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="brand-strip">
+        <div class="left">
+          <span><em>阿里云</em> × <em>通义系列</em> × <em>字由</em></span><span class="sep">·</span><span>AIGC 联合创作</span>
+        </div>
+        <div class="right">SCENE 03 / 05</div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENE 4 · FOR 57万 STUDENTS
+         ================================================================ -->
+    <section class="scene" id="scene-04">
+      <canvas class="scene-canvas" id="bg-4"></canvas>
+
+      <div class="top-bar">
+        <div class="brand">
+          <div class="brand-mark">W</div>
+          <div class="brand-name">万镜一刻 <em>WonderClip</em></div>
+        </div>
+        <div class="nav">
+          <a href="#scene-01">Hero</a>
+          <a href="#scene-02">Minds</a>
+          <a href="#scene-03">Workflow</a>
+          <a href="#scene-05">Get Started</a>
+        </div>
+        <a href="#scene-05" class="nav-cta">登录 →</a>
+      </div>
+
+      <div class="rule"></div>
+      <div class="rule-text">N° 04 · STUDENTS</div>
+
+      <div class="aigc-strip">
+        <span class="dot"></span>
+        <span class="label">AIGC</span>
+        <span class="chain">
+          <span>云工开物 <em>·</em> 学生认证</span>
+          <span class="sep">▸</span>
+          <span><em>10M</em> tokens</span>
+          <span class="sep">▸</span>
+          <span><em>90D</em> 字由</span>
+          <span class="sep">▸</span>
+          <span><em>30%</em> 返还</span>
+        </span>
+        <span class="decl">SCENE 04 / STUDENTS</span>
+      </div>
+
+      <div class="s4-content">
+        <div class="s4-grid">
+          <div class="s4-lead">
+            <div class="eyebrow anim-rise-1">— FOR 57 万 CAMPUS CREATORS</div>
+            <h2 class="display-h2 anim-rise-2" style="font-size: 64px; margin-top: 16px; line-height: 1.15;">为没有片场的人,<br>造一座<em>片场。</em></h2>
+            <p class="body-text anim-rise-3" style="margin-top: 18px; max-width: 460px; color: var(--text-soft);">
+              大广赛的好创意,常常死在执行的预算和工期里。万镜一刻把编剧、导演、录音棚、机房装进浏览器——你只需要带创意来。
+            </p>
+            <div class="stats-row anim-rise-4">
+              <div class="stats-cell">
+                <b data-count="15" data-suffix="'">15'</b>
+                <span>命题到成片</span>
+              </div>
+              <div class="stats-cell">
+                <b data-count="0" data-suffix="">0</b>
+                <span>剪辑经验门槛</span>
+              </div>
+              <div class="stats-cell">
+                <b class="jade" data-count="100" data-suffix="%">100%</b>
+                <span>AIGC 留痕合规</span>
+              </div>
+            </div>
+            <div class="anim-fade-3" style="margin-top:18px;display:flex;align-items:center;gap:12px;padding:10px 12px;background:rgba(255,255,255,.4);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.5);border-radius:99px;width:fit-content">
+              <div style="position:relative;width:42px;height:42px;border-radius:50%;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-soft);flex:none">
+                <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=84&h=84&fit=crop&q=80&auto=format" alt="student" class="img-cover" style="position:absolute;inset:0;width:100%;height:100%" loading="lazy">
+              </div>
+              <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.16em;color:var(--text-soft);text-transform:uppercase;line-height:1.5">
+                <span style="color:var(--ok)">●</span> <em>已学生认证</em><br>
+                千万算力 + 字由 90D
+              </div>
+            </div>
+          </div>
+
+          <div class="s4-stack">
+            <article class="scenario anim-rise-3">
+              <span class="no">SCENE·A</span>
+              <div>
+                <h3>命题短视频 <small>15s / 30s TVC</small></h3>
+                <p>对着命题单直接开拍:千问拆策略,万相出镜头,一晚迭代八版,投片不再赌一稿。</p>
+              </div>
+              <div class="out">OUTPUT<br><b>MP4 · 1080P</b><br><span class="meta">+ 分镜档案</span></div>
+            </article>
+            <article class="scenario anim-rise-4">
+              <span class="no">SCENE·B</span>
+              <div>
+                <h3>系列动态海报 <small>Motion Poster × N</small></h3>
+                <p>一套视觉风格锁,批量生成竖屏动态海报,主视觉与延展物料同源同调。</p>
+              </div>
+              <div class="out">OUTPUT<br><b>9:16 × 6</b><br><span class="meta">+ 风格规范</span></div>
+            </article>
+            <article class="scenario anim-rise-5">
+              <span class="no">SCENE·C</span>
+              <div>
+                <h3>参赛申报包 <small>Compliance Kit</small></h3>
+                <p>每帧素材的生成记录自动归档,导出 AIGC 使用声明与全链路报告,申报零返工。</p>
+              </div>
+              <div class="out">OUTPUT<br><b>PDF 报告</b><br><span class="meta">+ 留痕日志</span></div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="brand-strip">
+        <div class="left">
+          <span><em>阿里云</em> × <em>通义系列</em> × <em>字由</em></span><span class="sep">·</span><span>AIGC 联合创作</span>
+        </div>
+        <div class="right">SCENE 04 / 05</div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENE 5 · GET STARTED
+         ================================================================ -->
+    <section class="scene" id="scene-05">
+      <canvas class="scene-canvas" id="bg-5"></canvas>
+
+      <div class="top-bar">
+        <div class="brand">
+          <div class="brand-mark">W</div>
+          <div class="brand-name">万镜一刻 <em>WonderClip</em></div>
+        </div>
+        <div class="nav">
+          <a href="#scene-01">Hero</a>
+          <a href="#scene-02">Minds</a>
+          <a href="#scene-03">Workflow</a>
+          <a href="#scene-04">Students</a>
+        </div>
+        <a href="#scene-01" class="nav-cta">↑ BACK TO TOP</a>
+      </div>
+
+      <div class="rule"></div>
+      <div class="rule-text">N° 05 · CTA</div>
+
+      <div class="aigc-strip">
+        <span class="dot"></span>
+        <span class="label">AIGC · FINAL</span>
+        <span class="chain">本作品 100% <em>由通义家族全链路创作</em></span>
+      </div>
+
+      <div class="s5-content">
+        <div class="eyebrow anim-rise-1">AI 无界 · 创意赋新章</div>
+        <h2 class="display-hero anim-rise-2" style="font-size: clamp(56px, 8vw, 124px); margin-top: 8px;">你的下一刻,<br><em>万镜齐开。</em></h2>
+        <div class="body-text anim-rise-3" style="font-family: var(--font-display); font-style: italic; font-size: 24px; color: var(--amber-700); margin-top: 16px;">Begin the take.</div>
+        <div class="anim-rise-4" style="display:flex;gap:14px;margin-top:24px;flex-wrap:wrap;justify-content:center">
+          <button class="btn-amber" style="padding:18px 40px;border-radius:99px;background:linear-gradient(135deg,var(--amber-100),var(--amber-500));color:var(--text);font-family:var(--font-sans);font-size:15px;font-weight:700;letter-spacing:0.04em;border:none;cursor:pointer;box-shadow:0 8px 32px rgba(184,133,78,.35),inset 0 1px 0 rgba(255,255,255,.5)">立即创建作品 →</button>
+          <a href="#scene-04" class="btn-glass" style="display:inline-flex;align-items:center;gap:10px;padding:18px 40px;border-radius:99px;background:rgba(255,255,255,.6);color:var(--text);border:1px solid var(--line);font-family:var(--font-sans);font-size:15px;font-weight:500;letter-spacing:0.04em;text-decoration:none;backdrop-filter:blur(12px)">查看校园权益</a>
+        </div>
+        <div class="anim-rise-5" style="margin-top:24px;font-family:var(--font-mono);font-size:11px;letter-spacing:0.2em;color:var(--amber-700);text-transform:uppercase;line-height:2.2">
+          第 18 届全国大学生广告艺术大赛 · 阿里云通义命题组<br>
+          WONDERCLIP STUDIO — POWERED BY TONGYI 4-AGENT RUNTIME
+        </div>
+      </div>
+
+      <div class="brand-strip">
+        <div class="left">
+          <span><em>阿里云</em> × <em>通义系列</em> × <em>字由</em></span><span class="sep">·</span><span>AIGC 联合创作</span>
+        </div>
+        <div class="right">SCENE 05 / 05 · END</div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENE 6 · LOGIN · 学生认证
+         ================================================================ -->
+    <section class="scene" id="scene-06">
+      <div class="ui-screen">
+        <div class="ui-topbar">
+          <div class="logo">
+            <div class="logo-mark">W</div>
+            <span>万镜一刻 <em>WonderClip</em></span>
+          </div>
+          <div class="crumb">SIGN <em>·</em> IN</div>
+          <div class="right">
+            <span class="meter">AIGC 全链路 <em>·</em> 阿里云 通义系列</span>
+          </div>
+        </div>
+
+        <div class="s6-content">
+          <div class="s6-left">
+            <div class="eyebrow anim-rise-1">— 万镜一刻 · 校园创 OS</div>
+            <h1 class="anim-rise-2">登录即享 <em>千万算力。</em></h1>
+            <p class="body anim-rise-3">学生认证一步到位。打开浏览器，输入学号 — 万镜一刻 + 通义系列 全链路 4 Agent 即刻为你工作。</p>
+            <div class="badges anim-rise-4">
+              <span class="badge">千万 <em>tokens</em></span>
+              <span class="badge"><em>3</em> 个月 字由会员</span>
+              <span class="badge">校园 <em>30%</em> 返还</span>
+              <span class="badge">5,700+ <em>校园模板</em></span>
+            </div>
+          </div>
+
+          <div class="s6-right">
+            <div class="login-card">
+              <div class="eyebrow">— STEP 01</div>
+              <h2>Sign in to WonderClip</h2>
+
+              <div class="student-banner">
+                <div class="check">✓</div>
+                <div class="text">已识别 <em>学生身份</em> · 校园权益自动激活</div>
+              </div>
+
+              <div class="field">
+                <label>学号 / 工号 / 邮箱</label>
+                <input type="text" value="2026 · wan.jing · @stu.aliyun.com" readonly>
+              </div>
+              <div class="field">
+                <label>密码</label>
+                <input type="password" value="••••••••••••" readonly>
+              </div>
+
+              <button class="submit">进入万镜一刻 →</button>
+              <div class="alt">新用户？<a href="#scene-05">注册 + 学生认证 →</a></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ui-status">
+          <div class="left">
+            <span>阿里云</span><span class="sep">·</span><span>通义系列</span><span class="sep">·</span><span>字由</span>
+          </div>
+          <div class="right"><span>SCENE 06 / 13 · SIGN IN</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENE 7 · WORKBENCH · 创作工作台
+         ================================================================ -->
+    <section class="scene" id="scene-07">
+      <div class="ui-screen">
+        <div class="ui-topbar">
+          <div class="logo">
+            <div class="logo-mark">W</div>
+            <span>万镜一刻 <em>WonderClip</em></span>
+          </div>
+          <div class="crumb">PROJECT <em>·</em> 伊利 · 大广赛 / 18届</div>
+          <div class="right">
+            <span class="meter">10.0M <em>/ 10M</em></span>
+            <span class="avatar">W</span>
+          </div>
+        </div>
+
+        <div class="s7-layout">
+          <div class="s7-sidebar">
+            <div class="group">
+              <div class="label">— 项目</div>
+              <div class="item active"><span class="ic">·</span> 伊利 · 30s 短剧</div>
+              <div class="item"><span class="ic">·</span> 校园纪录片</div>
+              <div class="item"><span class="ic">·</span> 公益环保片</div>
+            </div>
+            <div class="group">
+              <div class="label">— 素材</div>
+              <div class="item"><span class="ic">·</span> 文字 / 文案</div>
+              <div class="item"><span class="ic">·</span> 图片 / 视频</div>
+              <div class="item"><span class="ic">·</span> 音频 / 配乐</div>
+              <div class="item"><span class="ic">·</span> 字由字体</div>
+            </div>
+            <div class="group">
+              <div class="label">— 4 Agent</div>
+              <div class="item"><span class="ic">千</span> 通义千问</div>
+              <div class="item"><span class="ic">万</span> 通义万相</div>
+              <div class="item"><span class="ic">听</span> 通义听悟</div>
+              <div class="item"><span class="ic">灵</span> 通义灵码</div>
+            </div>
+          </div>
+
+          <div class="s7-canvas">
+            <div class="preview-card">
+              <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=900&h=506&fit=crop&q=80&auto=format" alt="preview" class="img-cover" style="position:absolute;inset:0;width:100%;height:100%;opacity:0.85" loading="lazy">
+              <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(184,133,78,0.15),rgba(13,23,36,0.5));z-index:1"></div>
+              <div class="stamp" style="position:absolute;top:14px;left:14px;z-index:2;background:rgba(5,8,16,0.75)">PREVIEW · 16:9 · 1080P</div>
+              <div class="play" style="position:relative;z-index:2">▶</div>
+              <div class="runtime" style="position:absolute;bottom:14px;right:14px;z-index:2">0:28 / 0:30</div>
+            </div>
+            <div class="timeline">
+              <div class="seg" style="flex: 1.5"></div>
+              <div class="seg" style="flex: 2"></div>
+              <div class="seg" style="flex: 1.2"></div>
+              <div class="seg dim" style="flex: 1.8"></div>
+              <div class="seg" style="flex: 1"></div>
+              <div class="seg dim" style="flex: 0.5"></div>
+            </div>
+          </div>
+
+          <div class="s7-properties">
+            <div class="section">
+              <div class="label">— 4 AGENT 状态</div>
+              <div class="agent-pill"><span class="ic">千</span><span class="name">千问 · 写脚本</span><span class="progress">100%</span></div>
+              <div class="agent-pill"><span class="ic">万</span><span class="name">万相 · 生画面</span><span class="progress">100%</span></div>
+              <div class="agent-pill"><span class="ic">听</span><span class="name">听悟 · 配音乐</span><span class="progress">100%</span></div>
+              <div class="agent-pill"><span class="ic">灵</span><span class="name">灵码 · 交互动效</span><span class="progress">87%</span></div>
+            </div>
+            <div class="section">
+              <div class="label">— 元数据</div>
+              <div class="row"><span>任务</span><em>30s 广告片</em></div>
+              <div class="row"><span>模板</span><em>大广赛 · 食品</em></div>
+              <div class="row"><span>算力</span><em>1.2K tokens</em></div>
+              <div class="row"><span>时长</span><em>0:28</em></div>
+              <div class="row"><span>状态</span><em>生成中</em></div>
+            </div>
+            <div class="section">
+              <div class="label">— 字由字体</div>
+              <div class="row"><span>主标题</span><em>Cormorant</em></div>
+              <div class="row"><span>正文</span><em>Bricolage</em></div>
+              <div class="row"><span>数字</span><em>JetBrains</em></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ui-status">
+          <div class="left"><span class="live">4 Agent 协作中</span></div>
+          <div class="right"><span>SCENE 07 / 13 · WORKBENCH</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENE 8 · TEMPLATE LIBRARY
+         ================================================================ -->
+    <section class="scene" id="scene-08">
+      <div class="ui-screen">
+        <div class="ui-topbar">
+          <div class="logo">
+            <div class="logo-mark">W</div>
+            <span>万镜一刻 <em>WonderClip</em></span>
+          </div>
+          <div class="crumb">TEMPLATES <em>·</em> 5,700+</div>
+          <div class="right">
+            <span class="meter">10.0M <em>/ 10M</em></span>
+            <span class="avatar">W</span>
+          </div>
+        </div>
+
+        <div class="s8-content">
+          <div class="head">
+            <h2>校园模板库 <em>·</em> <em>open.</em></h2>
+            <div class="search">⌕ &nbsp; 搜索模板 / 关键词 / 命题品牌</div>
+          </div>
+
+          <div class="tags">
+            <div class="tag active">全部 5,720</div>
+            <div class="tag">大广赛 1,260</div>
+            <div class="tag">校园纪录片 480</div>
+            <div class="tag">公益广告 312</div>
+            <div class="tag">30s 短剧 1,108</div>
+            <div class="tag">电商详情 850</div>
+            <div class="tag">节庆海报 720</div>
+            <div class="tag">人物访谈 240</div>
+          </div>
+
+          <div class="grid">
+            <div class="card featured">
+              <div class="thumb">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&h=450&fit=crop&q=80&auto=format" alt="伊利" class="img-cover" style="position:absolute;inset:0;width:100%;height:100%;opacity:0.85" loading="lazy">
+                <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(184,133,78,0.05),rgba(13,23,36,0.5));z-index:1"></div>
+                <span class="badge-top">HOT · 18届大广赛</span>
+                <span class="ic" style="z-index:2">·</span>
+              </div>
+              <div class="info">
+                <div class="name">伊利 · 30s 食品命题 · 8 套</div>
+                <div class="meta">第 18 届 · 命题模板 · 校园精选</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="thumb">
+                <img src="https://images.unsplash.com/photo-1495592822108-9e62618978da?w=400&h=225&fit=crop&q=80&auto=format" alt="校园纪录片" class="img-cover" style="position:absolute;inset:0;width:100%;height:100%;opacity:0.85" loading="lazy">
+                <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(184,133,78,0.05),rgba(13,23,36,0.5));z-index:1"></div>
+                <span class="badge-top">NEW</span>
+                <span class="ic" style="z-index:2">·</span>
+              </div>
+              <div class="info">
+                <div class="name">校园纪录片 · 3 集</div>
+                <div class="meta">DOCUMENTARY · 60-180s</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="thumb">
+                <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=400&h=225&fit=crop&q=80&auto=format" alt="公益环保" class="img-cover" style="position:absolute;inset:0;width:100%;height:100%;opacity:0.85" loading="lazy">
+                <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(184,133,78,0.05),rgba(13,23,36,0.5));z-index:1"></div>
+                <span class="badge-jade">FREE</span>
+                <span class="ic" style="z-index:2">·</span>
+              </div>
+              <div class="info">
+                <div class="name">公益 · 环保</div>
+                <div class="meta">公益命题 · 30s</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="thumb">
+                <img src="https://images.unsplash.com/photo-1533900298318-6b8da08a523e?w=400&h=225&fit=crop&q=80&auto=format" alt="节庆中秋" class="img-cover" style="position:absolute;inset:0;width:100%;height:100%;opacity:0.85" loading="lazy">
+                <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(184,133,78,0.05),rgba(13,23,36,0.5));z-index:1"></div>
+                <span class="ic" style="z-index:2">·</span>
+              </div>
+              <div class="info">
+                <div class="name">节庆 · 中秋</div>
+                <div class="meta">SEASONAL · 15s</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="thumb">
+                <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&h=225&fit=crop&q=80&auto=format" alt="人物访谈" class="img-cover" style="position:absolute;inset:0;width:100%;height:100%;opacity:0.85" loading="lazy">
+                <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(184,133,78,0.05),rgba(13,23,36,0.5));z-index:1"></div>
+                <span class="badge-jade">FREE</span>
+                <span class="ic" style="z-index:2">·</span>
+              </div>
+              <div class="info">
+                <div class="name">人物访谈 · 教师</div>
+                <div class="meta">INTERVIEW · 90s</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="thumb">
+                <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=400&h=225&fit=crop&q=80&auto=format" alt="毕业季" class="img-cover" style="position:absolute;inset:0;width:100%;height:100%;opacity:0.85" loading="lazy">
+                <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(184,133,78,0.05),rgba(13,23,36,0.5));z-index:1"></div>
+                <span class="ic" style="z-index:2">·</span>
+              </div>
+              <div class="info">
+                <div class="name">毕业季 · 2026</div>
+                <div class="meta">SEASONAL · 60s</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="thumb">
+                <img src="https://images.unsplash.com/photo-1556742044-3c52d6e88c62?w=400&h=225&fit=crop&q=80&auto=format" alt="电商详情" class="img-cover" style="position:absolute;inset:0;width:100%;height:100%;opacity:0.85" loading="lazy">
+                <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(184,133,78,0.05),rgba(13,23,36,0.5));z-index:1"></div>
+                <span class="badge-top">HOT</span>
+                <span class="ic" style="z-index:2">·</span>
+              </div>
+              <div class="info">
+                <div class="name">电商 · 详情页</div>
+                <div class="meta">COMMERCE · 9:16</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ui-status">
+          <div class="left"><span>5,720 模板</span><span class="sep">·</span><span>周更 60+</span></div>
+          <div class="right"><span>SCENE 08 / 13 · TEMPLATES</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENE 9 · 4 AGENT 实时协作
+         ================================================================ -->
+    <section class="scene" id="scene-09">
+      <div class="ui-screen">
+        <div class="ui-topbar">
+          <div class="logo">
+            <div class="logo-mark">W</div>
+            <span>万镜一刻 <em>WonderClip</em></span>
+          </div>
+          <div class="crumb">COLLAB <em>·</em> 4 AGENT LIVE</div>
+          <div class="right">
+            <span class="meter">8.7M <em>/ 10M</em></span>
+            <span class="avatar">W</span>
+          </div>
+        </div>
+
+        <div class="s9-content">
+          <div class="head">
+            <h2><em>Four minds,</em> <em>one canvas.</em></h2>
+            <div class="live-tag">LIVE · 0:42 已运行</div>
+          </div>
+
+          <div class="s9-agents">
+            <div class="s9-agent amber-deep">
+              <div class="ic">千</div>
+              <div class="name">通义千问</div>
+              <div class="task">撰写 30s 短剧脚本 · 第 3 稿</div>
+              <div class="progress-track"><div class="progress-fill" style="width: 100%"></div></div>
+              <div class="pct">100% · 完稿</div>
+            </div>
+            <div class="s9-agent amber-300">
+              <div class="ic">万</div>
+              <div class="name">通义万相</div>
+              <div class="task">生成 6 帧关键画面 · 16:9</div>
+              <div class="progress-track"><div class="progress-fill" style="width: 100%"></div></div>
+              <div class="pct">100% · 6 / 6 帧</div>
+            </div>
+            <div class="s9-agent amber-500">
+              <div class="ic">听</div>
+              <div class="name">通义听悟</div>
+              <div class="task">配乐生成 · 节奏匹配脚本</div>
+              <div class="progress-track"><div class="progress-fill" style="width: 78%"></div></div>
+              <div class="pct">78% · 实时合成</div>
+            </div>
+            <div class="s9-agent amber-700">
+              <div class="ic">灵</div>
+              <div class="name">通义灵码</div>
+              <div class="task">交互动效 · 时间线代码</div>
+              <div class="progress-track"><div class="progress-fill" style="width: 42%"></div></div>
+              <div class="pct">42% · 等待听悟</div>
+            </div>
+          </div>
+
+          <div class="s9-stream">
+            <div class="label">— LIVE STREAM · 4 AGENT 输出</div>
+            <div class="line"><span class="who">10:42:31</span><span class="what"><em>千问</em> · 已完成脚本第 3 稿，输出 124 行 JSON</span></div>
+            <div class="line"><span class="who">10:42:34</span><span class="what"><em>万相</em> · 关键帧 #1 渲染完成 — 校园清晨 / 18-25 岁 / 写实风</span></div>
+            <div class="line"><span class="who">10:42:36</span><span class="what"><em>万相</em> · 关键帧 #2-#6 已生成队列</span></div>
+            <div class="line"><span class="who">10:42:40</span><span class="what"><em>听悟</em> · 情绪曲线匹配中 — 节奏 130 BPM</span></div>
+            <div class="line"><span class="who">10:42:45</span><span class="what"><em>灵码</em> · 等待听悟输出 → 编写 timeline 交互</span></div>
+            <div class="line"><span class="who">10:42:51</span><span class="what ok">✓ 千问 → 万相 → 听悟 → 灵码 协作链运行正常</span></div>
+          </div>
+        </div>
+
+        <div class="ui-status">
+          <div class="left"><span class="live">4 Agent 实时协作</span><span class="sep">·</span><span>1.2K tokens</span></div>
+          <div class="right"><span>SCENE 09 / 13 · COLLAB</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENE 10 · TIMELINE EDITOR
+         ================================================================ -->
+    <section class="scene" id="scene-10">
+      <div class="ui-screen">
+        <div class="ui-topbar">
+          <div class="logo">
+            <div class="logo-mark">W</div>
+            <span>万镜一刻 <em>WonderClip</em></span>
+          </div>
+          <div class="crumb">TIMELINE <em>·</em> 0:14 / 0:30</div>
+          <div class="right">
+            <span class="meter">9.4M <em>/ 10M</em></span>
+            <span class="avatar">W</span>
+          </div>
+        </div>
+
+        <div class="s10-content">
+          <div class="s10-preview">
+            <div class="frame">
+              <div class="sub">FRAME · 0:14 / 0:30</div>
+              <div class="title">清晨 · <em>校园</em></div>
+              <div class="scrub"></div>
+            </div>
+          </div>
+
+          <div class="s10-editor">
+            <div class="ruler">
+              <span>0:00</span><span>0:05</span><span>0:10</span><span>0:15</span><span>0:20</span><span>0:25</span><span>0:30</span>
+            </div>
+            <div class="track amber">
+              <div class="name">VIDEO</div>
+              <div class="lane">
+                <div class="clip" style="left: 0%; width: 18%">清晨</div>
+                <div class="clip" style="left: 20%; width: 22%">校园</div>
+                <div class="clip" style="left: 44%; width: 30%">牛奶倾倒</div>
+                <div class="clip" style="left: 76%; width: 22%">学生</div>
+              </div>
+            </div>
+            <div class="track jade">
+              <div class="name">AUDIO</div>
+              <div class="lane">
+                <div class="clip" style="left: 0%; width: 40%">BGM · 130 BPM</div>
+                <div class="clip" style="left: 42%; width: 25%">VO</div>
+                <div class="clip" style="left: 70%; width: 28%">VO</div>
+              </div>
+            </div>
+            <div class="track cream">
+              <div class="name">TEXT</div>
+              <div class="lane">
+                <div class="clip" style="left: 4%; width: 18%">Title</div>
+                <div class="clip" style="left: 30%; width: 30%">Caption</div>
+                <div class="clip" style="left: 65%; width: 30%">Logo</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ui-status">
+          <div class="left"><span>0:14.3 / 0:30</span><span class="sep">·</span><span>9 片段</span><span class="sep">·</span><span>2 轨道</span></div>
+          <div class="right"><span>SCENE 10 / 13 · TIMELINE</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENE 11 · AI GENERATING
+         ================================================================ -->
+    <section class="scene" id="scene-11">
+      <div class="ui-screen">
+        <div class="ui-topbar">
+          <div class="logo">
+            <div class="logo-mark">W</div>
+            <span>万镜一刻 <em>WonderClip</em></span>
+          </div>
+          <div class="crumb">GENERATING <em>·</em> 4 AGENT 协作</div>
+          <div class="right">
+            <span class="meter">9.7M <em>/ 10M</em></span>
+            <span class="avatar">W</span>
+          </div>
+        </div>
+
+        <div class="s11-content">
+          <div class="visual">
+            <div class="ring"></div>
+            <div class="ring"></div>
+            <div class="ring"></div>
+            <div class="ring"></div>
+            <div class="core"></div>
+            <div class="ic">·</div>
+          </div>
+
+          <h2>4 Agent <em>正在协作</em></h2>
+          <p class="sub">为伊利 · 30s 短剧 · 实时合成中</p>
+
+          <div class="progress">
+            <div class="bar"><div class="fill"></div></div>
+            <div class="pct">62% · 0:14 / 0:30 · 1.2K tokens</div>
+          </div>
+
+          <div class="agents-line">
+            <span class="done">✓ 千问 · 脚本</span>
+            <span class="done">✓ 万相 · 画面</span>
+            <span class="active">● 听悟 · 配乐</span>
+            <span>○ 灵码 · 动效</span>
+          </div>
+        </div>
+
+        <div class="ui-status">
+          <div class="left"><span class="live">4 Agent 协作中</span><span class="sep">·</span><span>预计 0:18 完成</span></div>
+          <div class="right"><span>SCENE 11 / 13 · GENERATING</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENE 12 · EXPORT / SHARE
+         ================================================================ -->
+    <section class="scene" id="scene-12">
+      <div class="ui-screen">
+        <div class="ui-topbar">
+          <div class="logo">
+            <div class="logo-mark">W</div>
+            <span>万镜一刻 <em>WonderClip</em></span>
+          </div>
+          <div class="crumb">EXPORT <em>·</em> 30s · 16:9</div>
+          <div class="right">
+            <span class="meter">9.8M <em>/ 10M</em></span>
+            <span class="avatar">W</span>
+          </div>
+        </div>
+
+        <div class="s12-content">
+          <div class="s12-left">
+            <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
+              <div style="position:relative;width:80px;height:46px;border-radius:6px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-soft);flex:none">
+                <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=160&h=92&fit=crop&q=80&auto=format" alt="preview frame" class="img-cover" style="position:absolute;inset:0;width:100%;height:100%" loading="lazy">
+                <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(184,133,78,0.15),rgba(13,23,36,0.6));display:flex;align-items:center;justify-content:center">
+                  <span style="color:#FAF3E7;font-size:14px">▶</span>
+                </div>
+              </div>
+              <div>
+                <div class="eyebrow" style="margin-bottom:2px">— MISSION COMPLETE</div>
+                <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.18em;color:var(--text-muted);text-transform:uppercase">为伊利 · 30s 广告片</div>
+              </div>
+            </div>
+            <h2>Done. <em>Share it.</em></h2>
+            <p class="body">30s 短片已交付。4 Agent 协作耗时 0:18，效率 62%。<br>可直接发布到大广赛平台 / 学信网认证 / 校园 B 站。</p>
+
+            <div class="stats">
+              <div class="stat">
+                <div class="label">渲染时长</div>
+                <div class="v">0:18</div>
+              </div>
+              <div class="stat jade">
+                <div class="label">效率提升</div>
+                <div class="v">62%</div>
+              </div>
+              <div class="stat">
+                <div class="label">算力消耗</div>
+                <div class="v">1.2K</div>
+              </div>
+              <div class="stat jade">
+                <div class="label">Token 节省</div>
+                <div class="v">37%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="s12-right">
+            <div class="s12-export-card">
+              <div class="label">— EXPORT FORMAT</div>
+              <div class="format">
+                <div class="fmt active">MP4<div class="v">1080P</div></div>
+                <div class="fmt">MOV<div class="v">4K</div></div>
+                <div class="fmt">GIF<div class="v">720P</div></div>
+              </div>
+
+              <div class="quality">
+                <span>4K · HDR · 60FPS</span>
+                <span style="margin-left: auto"><em>✓</em> 字由授权</span>
+              </div>
+
+              <div class="share-row">
+                <div class="text">→ 分享至 大广赛 18 届</div>
+                <div class="ic">→</div>
+              </div>
+
+              <div class="secondary">或 <a href="#scene-13">下载到本地</a> · 复制链接</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ui-status">
+          <div class="left"><span class="ok">✓ MISSION COMPLETE</span><span class="sep">·</span><span>0:18 / 1.2K tokens</span></div>
+          <div class="right"><span>SCENE 12 / 13 · EXPORT</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENE 13 · PROFILE / METER
+         ================================================================ -->
+    <section class="scene" id="scene-13">
+      <div class="ui-screen">
+        <div class="ui-topbar">
+          <div class="logo">
+            <div class="logo-mark">W</div>
+            <span>万镜一刻 <em>WonderClip</em></span>
+          </div>
+          <div class="crumb">PROFILE <em>·</em> 万同学 · 学生认证</div>
+          <div class="right">
+            <span class="meter">9.8M <em>/ 10M</em></span>
+            <span class="avatar">W</span>
+          </div>
+        </div>
+
+        <div class="s13-content">
+          <div class="s13-profile">
+            <div class="avatar-lg">W</div>
+            <div class="name">万同学</div>
+            <div class="role italic">— campus creator</div>
+            <div class="verify">已学生认证</div>
+            <button class="edit">编辑个人资料 →</button>
+          </div>
+
+          <div class="s13-meters">
+            <div class="s13-meter">
+              <div class="head">
+                <div>
+                  <div class="label">— 算力 · 千万 tokens</div>
+                  <div class="v" style="margin-top: 6px">10M</div>
+                </div>
+                <div class="source">— 云工开物 高校计划</div>
+              </div>
+              <div class="bar"><div class="fill" style="width: 2%"></div></div>
+              <div class="meta"><span>已用 9.8M</span><span><em>剩余 200K</em></span></div>
+            </div>
+
+            <div class="s13-meter jade">
+              <div class="head">
+                <div>
+                  <div class="label">— 字由 · 字体会员</div>
+                  <div class="v" style="margin-top: 6px">90D</div>
+                </div>
+                <div class="source">— 字由 高校合作</div>
+              </div>
+              <div class="bar"><div class="fill" style="width: 67%"></div></div>
+              <div class="meta"><span>已用 60 D</span><span><em>剩余 30 D</em></span></div>
+            </div>
+
+            <div class="s13-meter">
+              <div class="head">
+                <div>
+                  <div class="label">— 校园特惠 · 算力返还</div>
+                  <div class="v" style="margin-top: 6px">30%</div>
+                </div>
+                <div class="source">— 校园特惠权益</div>
+              </div>
+              <div class="bar"><div class="fill" style="width: 30%"></div></div>
+              <div class="meta"><span>本月返还 <em>2.9M</em> tokens</span><span><em>自动到账</em></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ui-status">
+          <div class="left"><span class="ok">✓ 学生认证有效</span><span class="sep">·</span><span>有效期 2026-09</span></div>
+          <div class="right"><span>SCENE 13 / 13 · PROFILE</span></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- v12 WebGL fragment shader (万镜 mandala on cream) -->
+  <script src="shared/webgl-shaders.js"></script>
+  <script>
+    (function () {
+      // Global atmosphere canvas (drives all 5 marketing scenes via uScroll)
+      const glCanvas = document.getElementById('gl-atmosphere');
+      if (glCanvas && window.QwenShaders) {
+        window.QwenShaders.amberGradient(glCanvas);
+      }
+      // Per-scene fallback canvases (inner product screens don't need this, but keep safe)
+      const ids = ["bg-1", "bg-2", "bg-4", "bg-5"];
+      ids.forEach((id, idx) => {
+        const canvas = document.getElementById(id);
+        if (canvas && window.QwenShaders) {
+          // Hide per-scene canvases since global one is enough
+          canvas.style.display = 'none';
+        }
+      });
+    })();
+
+    /* ============================================================
+       v12 UI micro-interactions
+       - 数字滚入计数 (stats cells)
+       - 卡片鼠标视差 (subtle tilt)
+       - CTA 按钮按下压缩
+       - Caps 弹性入场
+       ============================================================ */
+    (function () {
+      // 1) Count-up animation when stats cells enter viewport
+      const countEls = document.querySelectorAll('.stats-cell b[data-count]');
+      if (countEls.length) {
+        const io = new IntersectionObserver(es => {
+          es.forEach(e => {
+            if (!e.isIntersecting) return;
+            const el = e.target;
+            const target = parseFloat(el.dataset.count);
+            const suffix = el.dataset.suffix || '';
+            const duration = 1100;
+            const start = performance.now();
+            const ease = t => 1 - Math.pow(1 - t, 3);
+            function tick(now) {
+              const t = Math.min(1, (now - start) / duration);
+              const v = (target * ease(t));
+              el.textContent = (Number.isInteger(target) ? Math.round(v) : v.toFixed(0)) + suffix;
+              if (t < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+            io.unobserve(el);
+          });
+        }, { threshold: 0.3 });
+        countEls.forEach(el => io.observe(el));
+      }
+
+      // 2) Subtle mouse-parallax tilt on glass cards
+      const tiltEls = document.querySelectorAll('.agent-card, .scenario, .node .card');
+      tiltEls.forEach(card => {
+        let raf = 0;
+        card.addEventListener('mousemove', e => {
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - 0.5;   // -0.5 ~ 0.5
+          const py = (e.clientY - r.top) / r.height - 0.5;
+          cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(() => {
+            card.style.transform = card.style.transform.replace(/translate3d\([^)]+\)/, '')
+              + ` translate3d(${px * 6}px, ${py * 6}px, 0)`;
+          });
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+
+      // 3) CTA button press: subtle scale down on mousedown
+      document.querySelectorAll('.btn-amber, .btn-glass, .cta').forEach(btn => {
+        btn.addEventListener('mousedown', () => { btn.style.transform = 'scale(0.97)'; });
+        btn.addEventListener('mouseup',   () => { btn.style.transform = ''; });
+        btn.addEventListener('mouseleave',() => { btn.style.transform = ''; });
+      });
+
+      // 4) Caps pill: ripple on click
+      document.querySelectorAll('.agent-card .caps span').forEach(pill => {
+        pill.addEventListener('click', e => {
+          const r = pill.getBoundingClientRect();
+          const ripple = document.createElement('span');
+          ripple.style.cssText = `
+            position:absolute;border-radius:50%;background:rgba(255,255,255,0.5);
+            width:6px;height:6px;left:${e.clientX - r.left - 3}px;top:${e.clientY - r.top - 3}px;
+            transform:scale(0);animation:ripple 600ms ease-out forwards;pointer-events:none;`;
+          pill.style.position = 'relative';
+          pill.style.overflow = 'hidden';
+          pill.appendChild(ripple);
+          setTimeout(() => ripple.remove(), 700);
+        });
+      });
+
+      // 5) Inject ripple keyframes once
+      if (!document.getElementById('__ripple_keyframes')) {
+        const s = document.createElement('style');
+        s.id = '__ripple_keyframes';
+        s.textContent = `@keyframes ripple{to{transform:scale(20);opacity:0;}}`;
+        document.head.appendChild(s);
+      }
+    })();
+  </script>
+
+</body>
+</html>

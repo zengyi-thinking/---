@@ -1,0 +1,6 @@
+{
+  "name": "wonderclip-os",
+  "type": "static",
+  "buildCommand": "",
+  "outputDir": "."
+}
