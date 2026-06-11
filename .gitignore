@@ -1,0 +1,13 @@
+# 大广赛项目根 .gitignore
+# 部署用文件 (根目录 index.html, shared/, .nojekyll) → 全提交
+# 项目源文件 (子目录) → 全部排除，避免污染 Pages 部署
+site/
+deliverable/
+garden-gpt-image-2/
+tools/
+def90407-5d64-4f2e-bad2-7926a21be453.jpg
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
